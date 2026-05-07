@@ -51,7 +51,7 @@ The `Stress Stage` column is expected to use the following coding:
 |  `4` | Cognitive stress |
 |  `6` | Emotional stress |
 
-The feature columns may include physiological and movement-derived features from modalities such as:
+The feature columns includes physiological and movement-derived features from modalities such as:
 
 * Heart rate (`HR`)
 * Electrodermal activity (`EDA`)
