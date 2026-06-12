@@ -1,40 +1,104 @@
 # Multimodal Wearable Stress Classification Across Temporal Windows
 
-This repository contains the analysis pipeline for a multimodal physiological stress-classification study using subject-independent machine learning. The project evaluates whether shorter wearable-sensor windows can support reliable multi-class stress classification and investigates which physiological modalities and features drive performance across different temporal windows.
+This repository contains the analysis pipeline for a multimodal wearable stress-classification study using subject-independent machine learning. The project evaluates how classification performance changes across temporal windows and examines the contribution, stability, and temporal evolution of physiological and movement-derived features.
 
-The workflow is designed for a manuscript-style analysis, with emphasis on reproducibility, leakage-safe validation, ablation testing, statistical comparison, and feature-drift interpretation.
+The workflow is designed for manuscript-oriented analysis, with emphasis on leakage-safe outer Leave-One-Subject-Out validation, grouped hyperparameter tuning, statistical comparison, accelerometer contribution analysis, feature-selection stability, and reproducible table and figure generation.
 
 ---
 
 ## Repository overview
 
-The repository currently contains three main analysis components:
+The repository contains five main Python modules:
 
-| File                    | Purpose                                                                                                                                                                                                                                              |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `1FeatureExtraction.py` | Cleans and prunes raw feature files for a given temporal window. It removes high-missingness, zero-variance, near-zero-variance, and highly correlated features, then exports a cleaned CSV file.                                                    |
-| `model_pipeline4.py`    | Core machine-learning pipeline. It performs Leave-One-Subject-Out cross-validation, fold-wise scaling, feature selection, model tuning, ablation testing, statistical validation, subject-level scoring, confusion matrices, and final model saving. |
-| `window_analysis.py`    | Cross-window analysis pipeline. It compares model performance across different temporal windows, performs accelerometer ablation, tracks feature drift, computes Jaccard feature overlap, and generates manuscript-ready tables and figures.         |
+| File | Purpose |
+| --- | --- |
+| `core_pipeline.py` | Core modelling engine. Implements outer Leave-One-Subject-Out cross-validation, fold-wise scaling, exact zero-variance filtering, Pearson-correlation pruning, ANOVA `SelectKBest`, group-aware inner hyperparameter tuning, model fitting, prediction, and feature-selection tracking. |
+| `experiments.py` | Defines the temporal-window files, switches between the 245-feature and 567-feature datasets, validates file and class structure, and runs the full and targeted accelerometer analyses. |
+| `tables.py` | Generates performance, statistical-comparison, feature-selection, feature-stability, modality-composition, feature-drift, and importance-shift tables. |
+| `figures.py` | Generates the cross-window performance curves, subject-level heatmap, confusion matrices, Jaccard heatmap, modality-importance plot, and accelerometer-analysis bar chart. |
+| `run_all.py` | Top-level entry point. Runs or reloads E1 and E2, saves raw result objects, and generates all tables and figures. |
 
 ---
 
 ## Study objective
 
-The main objective is to evaluate whether multimodal wearable physiological signals can classify stress states accurately using shorter temporal windows.
+The analysis supports the following questions:
 
-The pipeline supports the following questions:
-
-1. How does classification performance change across temporal windows such as 30 seconds, 1 minute, 2 minutes, 3 minutes, 4 minutes, and 5 minutes?
-2. Which machine-learning models perform best under subject-independent evaluation?
-3. Are early-window results driven by genuine physiological stress signatures or by accelerometer/motion artefacts?
-4. Which features remain stable across LOSO folds and temporal windows?
-5. How do selected features and modality importance shift across time?
+1. How does subject-independent stress-classification performance change across 30-second, 1-minute, 2-minute, 3-minute, 4-minute, and 5-minute windows?
+2. How do Logistic Regression, Random Forest, Support Vector Machine, and XGBoost compare across temporal windows?
+3. How much does accelerometer information contribute at the 1-minute window?
+4. Can acceleration alone support classification at the 1-minute window?
+5. Which features are selected consistently across outer LOSO folds?
+6. How does the selected feature set change across temporal windows?
+7. How does the modality composition and model-derived importance of selected features shift over time?
 
 ---
 
-## Dataset structure
+## Experimental analyses
 
-Each input file is expected to contain one row per subject-stage segment and the following required columns:
+The pipeline runs two classification experiments.
+
+### E1 — Four-class classification
+
+Classes:
+
+| Stress Stage code | Class |
+| ---: | --- |
+| `1` | Relaxation |
+| `2` | Physical stress |
+| `4` | Cognitive stress |
+| `6` | Emotional stress |
+
+### E2 — Three-class classification
+
+Relaxation rows are removed before modelling.
+
+Classes:
+
+| Stress Stage code | Class |
+| ---: | --- |
+| `2` | Physical stress |
+| `4` | Cognitive stress |
+| `6` | Emotional stress |
+
+For each experiment, the pipeline performs:
+
+- full multimodal classification across all six temporal windows;
+- targeted 1-minute analysis using:
+  - `Full`;
+  - `No-ACC`;
+  - `ACC-only`.
+
+---
+
+## Input datasets
+
+The repository supports two processed feature configurations:
+
+| Configuration | Candidate features | Description |
+| --- | ---: | --- |
+| `245` | 245 | 35 extracted features across seven signal channels |
+| `567` | 567 | 81 extracted features across seven signal channels |
+
+The seven channels are:
+
+- `Acc-1`
+- `Acc-2`
+- `Acc-3`
+- `EDA`
+- `HR`
+- `SpO2`
+- `Temp`
+
+These represent five sensor modalities:
+
+- Triaxial accelerometer
+- Electrodermal activity
+- Heart rate
+- Oxygen saturation
+- Skin temperature
+
+Each CSV must contain:
 
 ```text
 Subject
@@ -42,29 +106,91 @@ Stress Stage
 <feature columns>
 ```
 
-The `Stress Stage` column is expected to use the following coding:
+Feature columns must follow the naming pattern:
 
-| Code | Class            |
-| ---: | ---------------- |
-|  `1` | Relaxation       |
-|  `2` | Physical stress  |
-|  `4` | Cognitive stress |
-|  `6` | Emotional stress |
+```text
+<feature_name>_<channel>
+```
 
-The feature columns includes physiological and movement-derived features from modalities such as:
+Examples of supported channel suffixes are:
 
-* Heart rate (`HR`)
-* Electrodermal activity (`EDA`)
-* Skin temperature (`Temp`)
-* Oxygen saturation (`SpO2`)
-* Triaxial acceleration (`Acc`)
+```text
+Acc-1
+Acc-2
+Acc-3
+EDA
+HR
+SpO2
+Temp
+```
 
+All six files within a selected feature configuration must contain the same feature names in the same order.
+
+---
+
+## Expected data folders
+
+The processed CSV files are organised as follows:
+
+```text
+data_245features/
+    data_30s.csv
+    data_1min.csv
+    data_2min.csv
+    data_3min.csv
+    data_4min.csv
+    data_5min.csv
+
+data_567features/
+    data_30s.csv
+    data_1min.csv
+    data_2min.csv
+    data_3min.csv
+    data_4min.csv
+    data_5min.csv
+```
+
+Both processed feature sets are included in the repository.
+
+---
+
+## Selecting the 245-feature or 567-feature input
+
+Open `experiments.py` and locate:
+
+```python
+FEATURE_SET = "245"
+```
+
+Use:
+
+```python
+FEATURE_SET = "245"
+```
+
+for the 245-feature dataset, or:
+
+```python
+FEATURE_SET = "567"
+```
+
+for the 567-feature dataset.
+
+The corresponding data directory and expected feature count are selected automatically.
+
+The validation stage checks:
+
+- whether all six configured files exist;
+- whether the expected number of feature columns is present;
+- whether feature names and feature order are identical across windows;
+- whether the expected stress-stage codes are present;
+- whether the supplied human-readable class labels match the encoded class order.
 
 ---
 
 ## Installation
 
-Create a clean Python environment and install the required packages.
+Create a Python virtual environment and install the required packages.
 
 ```bash
 python -m venv .venv
@@ -72,261 +198,335 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-A minimal `requirements.txt` may include:
+On Windows:
 
-```text
-numpy>=1.24
-pandas>=2.0
-scipy>=1.10
-scikit-learn>=1.3
-statsmodels>=0.14
-scikit-posthocs>=0.9
-xgboost>=2.0
-matplotlib>=3.7
-seaborn>=0.12
-joblib>=1.3
-openpyxl>=3.1
-
-# Optional, for notebooks and development
-jupyter
-ipykernel
-black
-ruff
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
+
+The required packages are listed in `requirements.txt`.
 
 ---
 
-## Step 1: Clean and prepare the feature files
+## Models
 
-The script `1FeatureExtraction.py` cleans a window-specific feature file.
+The pipeline includes the following classifiers:
 
-It performs the following steps:
+| Key | Model |
+| --- | --- |
+| `logreg` | Logistic Regression |
+| `rf` | Random Forest |
+| `svm` | RBF-kernel Support Vector Machine |
+| `xgb` | XGBoost Classifier |
+| `dummy` | Majority-class Dummy baseline |
 
-1. Loads a raw Excel feature file.
-2. Prints basic dataset shape and label distribution.
-3. Drops features with more than 30% missing values.
-4. Removes zero-variance features.
-5. Removes near-zero-variance features.
-6. Removes highly correlated features using a correlation threshold of `0.95`.
-7. Saves the cleaned file as a CSV.
-
-Example:
-
-```bash
-python 1FeatureExtraction.py
-```
-
-The input file name and output file name should be updated inside the script for each temporal window.
-
-Example input-output mapping:
-
-```text
-data_1mins.xlsx  -> clean_df_1mins.csv
-data_2mins.xlsx  -> clean_df_2mins.csv
-data_3mins.xlsx  -> clean_df_3mins.csv
-data_4mins.xlsx  -> clean_df_4mins.csv
-data_5mins.xlsx  -> clean_df_5mins.csv
-```
+The Dummy classifier is included in the full cross-window analysis as a reference baseline.
 
 ---
 
-## Step 2: Run the core LOSO machine-learning pipeline
+## Validation and preprocessing workflow
 
-The main modelling pipeline is implemented in `model_pipeline4.py`.
+For each outer LOSO fold, one participant is held out as the test subject.
 
-It performs:
+The following operations are fitted using the outer training subjects only:
 
-* Leave-One-Subject-Out cross-validation
-* Fold-wise standardisation to avoid leakage
-* Variance filtering within each training fold
-* `SelectKBest` feature selection within each training fold
-* Group-aware inner hyperparameter tuning using `GroupKFold`
-* Model evaluation using accuracy and macro-F1
-* Bootstrap confidence intervals
-* Friedman and Nemenyi tests across models
-* Wilcoxon tests for ablation comparisons
-* Subject-wise performance summaries
-* Confusion matrices
-* Feature-frequency and feature-importance summaries
-* Final Random Forest model training and saving
+1. Standardisation using `StandardScaler`
+2. Exact zero-variance filtering
+3. Pearson-correlation pruning
+4. ANOVA F-score feature selection using `SelectKBest`
+5. Group-aware hyperparameter tuning using `GroupKFold`
+6. Final model fitting
+7. Evaluation on the held-out subject
 
-Run:
+The test subject is not used to estimate scaling parameters, identify zero-variance features, calculate feature correlations, select features, or tune model hyperparameters.
 
-```bash
-python model_pipeline4.py
-```
-
-The pipeline currently supports the following models:
-
-| Key      | Model                             |
-| -------- | --------------------------------- |
-| `logreg` | Logistic Regression               |
-| `rf`     | Random Forest                     |
-| `svm`    | RBF-kernel Support Vector Machine |
-| `xgb`    | XGBoost Classifier                |
-
----
-
-## Step 3: Run the cross-window analysis
-
-The cross-window analysis is implemented in `window_analysis.py`.
-
-It is designed around three experiments.
-
-### E1 — Cross-window statistical comparison
-
-Compares model performance across temporal windows using LOSO cross-validation.
-
-Outputs include:
-
-* Mean macro-F1 with 95% bootstrap confidence intervals
-* Friedman tests across windows
-* Nemenyi post-hoc comparisons
-* Pairwise Wilcoxon tests against a reference window
-* Holm-corrected p-values
-
-### E2 — Accelerometer ablation
-
-Compares the full feature set against a no-accelerometer feature set across all windows.
-
-This helps test whether early-window performance is driven by physiological stress signatures or by motion-related artefacts.
-
-### E3 — Feature drift analysis
-
-Tracks how selected features change across temporal windows.
-
-Outputs include:
-
-* Feature-frequency drift table
-* Jaccard similarity matrix between window-specific feature sets
-* Modality-level feature importance shifts
-
-Run:
-
-```bash
-python window_analysis.py
-```
-
-The window files are configured in the `WINDOW_CSVS` dictionary:
+The default settings in `run_all.py` are:
 
 ```python
-WINDOW_CSVS = {
-    "30secs": "clean_df_30secs.csv",
-    "1min": "clean_df_1mins.csv",
-    "2min": "clean_df_2mins.csv",
-    "3min": "clean_df_3mins.csv",
-    "4min": "clean_df_4mins.csv",
-    "5min": "clean_df_5mins.csv",
+K_FEATURES = 10
+TUNE = True
+CORR_THRESHOLD = 0.95
+ANALYSIS_WINDOW = "1min"
+```
+
+Correlation pruning is deterministic. For feature pairs exceeding the absolute correlation threshold, the later feature in the current column order is removed.
+
+---
+
+## Hyperparameter tuning
+
+Grouped inner cross-validation is used for the four primary classifiers.
+
+The configured search grids are:
+
+### Logistic Regression
+
+```python
+{"C": [0.01, 0.1, 1.0]}
+```
+
+### Random Forest
+
+```python
+{
+    "n_estimators": [100, 200],
+    "max_depth": [None, 5],
 }
 ```
 
+### Support Vector Machine
+
+```python
+{
+    "C": [0.1, 1.0, 10.0],
+    "gamma": ["scale", "auto"],
+}
+```
+
+### XGBoost
+
+```python
+{
+    "learning_rate": [0.05, 0.1],
+    "max_depth": [3, 5],
+}
+```
+
+The Dummy baseline is fitted directly and is not tuned.
+
 ---
 
+## Running the full analysis
 
-### Ablation testing
+From the repository root, run:
 
-The pipeline includes feature-set ablations such as:
+```bash
+python run_all.py
+```
 
-* Full feature set
-* No accelerometer features
-* No temperature features
-* HR + EDA only
+When:
 
-These ablations help evaluate whether model performance depends on specific physiological modalities.
+```python
+RERUN_LOSO = True
+```
+
+the script runs the complete E1 and E2 LOSO analyses and overwrites the stored raw result objects.
+
+When:
+
+```python
+RERUN_LOSO = False
+```
+
+the script loads the existing `raw_results.joblib` files and regenerates tables and figures without repeating model fitting.
+
+Set `RERUN_LOSO = True` whenever any of the following changes:
+
+- input feature configuration;
+- processed CSV files;
+- preprocessing logic;
+- correlation threshold;
+- number of selected features;
+- model definitions;
+- hyperparameter grids;
+- class configuration.
+
+Stored results from one feature configuration must not be reused for the other feature configuration.
 
 ---
 
-## Main outputs
+## Statistical analyses
 
-After running `window_analysis.py`, the following outputs are generated under `results/`:
+The table-generation module performs the following comparisons:
 
-| Output                          | Description                                                            |
-| ------------------------------- | ---------------------------------------------------------------------- |
-| `window_ci_raw.csv`             | Raw cross-window model performance with mean and confidence intervals. |
-| `window_comparison_table.csv`   | Manuscript-ready performance table.                                    |
-| `window_stats_table.csv`        | Friedman, Wilcoxon, effect-size, and corrected p-value summary.        |
-| `acc_ablation_table.csv`        | Full vs No-ACC comparison across windows and models.                   |
-| `feature_drift_table.csv`       | Feature-frequency drift across temporal windows.                       |
-| `jaccard_matrix.csv`            | Jaccard similarity matrix for consensus feature sets across windows.   |
-| `modality_importance_shift.csv` | Modality-level importance shift across temporal windows.               |
-| `results/figures/`              | Publication-ready figures at 300 dpi.                                  |
+### Cross-window comparison
+
+- Friedman test across temporal windows for each classifier
+- Paired Wilcoxon signed-rank tests comparing each non-reference window with the reference window
+- Holm correction within each classifier
+- Paired Cohen's \(d\)
+- Bootstrap confidence intervals for paired mean differences
+
+The default reference window is the longest available window, normally 5 minutes.
+
+### Accelerometer contribution analysis
+
+At the 1-minute window, Random Forest performance is compared between:
+
+- `Full` and `No-ACC`
+- `Full` and `ACC-only`
+
+The comparisons include:
+
+- paired Wilcoxon signed-rank test;
+- Holm-adjusted p-value;
+- paired Cohen's \(d\);
+- bootstrap confidence interval for the mean paired macro-F1 difference.
+
+### Between-classifier comparison
+
+Within each 1-minute pipeline:
+
+- Friedman omnibus test across classifiers;
+- Nemenyi post-hoc comparison.
+
+The three evaluated pipelines are:
+
+- `Full`
+- `No-ACC`
+- `ACC-only`
+
+Subject identity is checked before paired and repeated-measures statistical comparisons.
+
+---
+
+## Feature-selection outputs
+
+The pipeline records selected features separately for every outer LOSO fold.
+
+The exported feature-analysis tables include:
+
+- selected feature identity;
+- held-out subject;
+- within-fold ANOVA rank;
+- ANOVA F-score;
+- ANOVA p-value;
+- actual number of selected features;
+- feature count after variance filtering;
+- feature count after correlation pruning;
+- correlation threshold;
+- selection frequency across folds;
+- consensus features;
+- within-window Jaccard stability;
+- feature drift across windows;
+- modality composition;
+- model-derived importance aggregated by modality.
+
+Consensus features are defined in the current table functions as features selected in at least 50% of outer LOSO folds.
+
+---
+
+## Output structure
+
+Running `run_all.py` creates:
+
+```text
+results/
+    E1_four_class/
+        raw_results.joblib
+        run_configuration.csv
+        tables/
+            table4_long.csv
+            table4_wide_f1.csv
+            table5_accelerometer_analysis.csv
+            table6a_friedman.csv
+            table6b_wilcoxon.csv
+            table7_between_classifier.csv
+            foldwise_selected_features.csv
+            one_minute_consensus_features.csv
+            within_window_feature_stability.csv
+            modality_composition.csv
+            feature_drift.csv
+            jaccard_matrix.csv
+            modality_importance_shift.csv
+        figures/
+            jaccard_heatmap.png
+            modality_importance_shift.png
+            accelerometer_analysis_bars.png
+
+    E2_three_class/
+        raw_results.joblib
+        run_configuration.csv
+        tables/
+            table4_long.csv
+            table4_wide_f1.csv
+            table5_accelerometer_analysis.csv
+            table6a_friedman.csv
+            table6b_wilcoxon.csv
+            table7_between_classifier.csv
+            foldwise_selected_features.csv
+            one_minute_consensus_features.csv
+            within_window_feature_stability.csv
+            modality_composition.csv
+            feature_drift.csv
+            jaccard_matrix.csv
+            modality_importance_shift.csv
+        figures/
+            jaccard_heatmap.png
+            modality_importance_shift.png
+            accelerometer_analysis_bars.png
+
+    combined/
+        tables/
+            table4_combined.csv
+            table5_combined.csv
+            table6a_combined.csv
+            table7_combined.csv
+        figures/
+            figure5_window_f1.png
+            figure6_subject_heatmap_1min.png
+            figure7_confusion_matrices_1min.png
+```
+
+---
+
+## Main tables
+
+| Output | Description |
+| --- | --- |
+| `table4_long.csv` | Mean macro-F1 and 95% bootstrap confidence interval for each model-window combination |
+| `table4_wide_f1.csv` | Model-by-window macro-F1 summary |
+| `table5_accelerometer_analysis.csv` | Full versus No-ACC and ACC-only comparisons at 1 minute using Random Forest |
+| `table6a_friedman.csv` | Friedman test across temporal windows for each classifier |
+| `table6b_wilcoxon.csv` | Paired window comparisons against the reference window |
+| `table7_between_classifier.csv` | Friedman and Nemenyi summary across classifiers within each 1-minute pipeline |
+| `foldwise_selected_features.csv` | Features selected in each outer LOSO fold |
+| `one_minute_consensus_features.csv` | Features selected in at least 50% of 1-minute LOSO folds |
+| `within_window_feature_stability.csv` | Feature-selection stability within each window |
+| `modality_composition.csv` | Modality composition of the consensus feature set |
+| `feature_drift.csv` | Feature selection-frequency changes across windows |
+| `jaccard_matrix.csv` | Jaccard overlap of consensus feature sets across windows |
+| `modality_importance_shift.csv` | Model-derived feature importance aggregated by modality |
 
 ---
 
 ## Figures generated
 
-The analysis generates several figures suitable for manuscript preparation:
+| Figure | Description |
+| --- | --- |
+| `figure5_window_f1.png` | E1 and E2 macro-F1 curves across temporal windows with bootstrap confidence intervals |
+| `figure6_subject_heatmap_1min.png` | Subject-wise Random Forest macro-F1 at the 1-minute window |
+| `figure7_confusion_matrices_1min.png` | Normalised LOSO-aggregated confusion matrices for LR, RF, SVM, and XGB |
+| `jaccard_heatmap.png` | Jaccard similarity between consensus feature sets across windows |
+| `modality_importance_shift.png` | Normalised modality-level feature-importance share across windows |
+| `accelerometer_analysis_bars.png` | Random Forest performance for Full, No-ACC, and ACC-only comparisons |
 
-| Figure                      | Description                                                             |
-| --------------------------- | ----------------------------------------------------------------------- |
-| `fig1_window_f1_ci.png`     | Macro-F1 across temporal windows with bootstrap confidence intervals.   |
-| `fig2_acc_ablation.png`     | Full vs No-ACC feature-set comparison.                                  |
-| `fig3a_jaccard_heatmap.png` | Feature-set overlap across temporal windows.                            |
-| `fig3b_modality_shift.png`  | Modality-level importance shift across windows.                         |
-| `supp_nemenyi_heatmaps.png` | Nemenyi post-hoc p-value heatmaps.                                      |
-| `supp_delta_f1_vs_5min.png` | Early-window performance difference relative to the 5-minute reference. |
-
----
-
-## Example workflow
-
-A typical workflow is:
-
-```bash
-# 1. Clean each raw temporal-window feature file
-python 1FeatureExtraction.py
-
-# 2. Run the core LOSO model pipeline for one selected window
-python model_pipeline4.py
-
-# 3. Run the full cross-window manuscript analysis
-python window_analysis.py
-```
-
-For notebook usage:
-
-```python
-from window_analysis import run_window_analysis
-
-window_csvs = {
-    "30secs": "clean_df_30secs.csv",
-    "1min": "clean_df_1mins.csv",
-    "2min": "clean_df_2mins.csv",
-    "3min": "clean_df_3mins.csv",
-    "4min": "clean_df_4mins.csv",
-    "5min": "clean_df_5mins.csv",
-}
-
-results = run_window_analysis(
-    window_csvs=window_csvs,
-    models_of_interest=["logreg", "rf", "svm", "xgb"],
-    k=10,
-    tune=True,
-    run_ablation=True,
-    drop_relaxation=True,
-    metric="f1",
-)
-```
+Figures are saved at 300 dpi.
 
 ---
 
 ## Reproducibility notes
 
-* Random seeds are set for supported models such as Random Forest and XGBoost.
-* The LOSO evaluation is deterministic for a fixed dataset and model configuration.
-* Bootstrap confidence intervals may vary slightly unless a fixed bootstrap seed is added.
-* If exact reproducibility is required, set a random seed inside all bootstrap routines.
-* The current scripts use local file paths in some places. These should be changed to relative repository paths before sharing.
-
+- Random Forest and XGBoost use `random_state=42`.
+- Bootstrap confidence intervals use a fixed seed of `0`.
+- Hyperparameter tuning uses participant-grouped inner cross-validation.
+- Outer evaluation uses Leave-One-Subject-Out cross-validation.
+- Subject identifiers are sorted using a numeric-aware ordering before paired comparisons.
+- Input feature count, selected-feature setting, correlation threshold, analysis window, and tuning status are written to `run_configuration.csv`.
+- Missing or non-finite feature values cause the pipeline to stop with an explicit error.
+- The current pipeline does not perform imputation.
 
 ---
 
 ## Data availability
+
 The raw data used for this analysis is publicly available from PhysioNet:
 
 https://physionet.org/content/noneeg/1.0.0/
 
-The processed feature files and cleaned CSV files are generated from the raw data as part of the analysis workflow.
+The processed 245-feature and 567-feature CSV files used by the analysis are included in this repository.
 
 ---
 
