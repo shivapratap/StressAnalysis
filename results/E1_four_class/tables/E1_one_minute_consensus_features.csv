@@ -1,0 +1,11 @@
+Experiment,Window,feature,Channel,Modality,Feature_family,selected_in_n_folds,n_folds,frequency
+E1_four_class,1min,fd_mean_Acc-3,Acc-3,Accelerometer,Frequency-domain,20,20,1.0
+E1_four_class,1min,fisherInfo_Acc-2,Acc-2,Accelerometer,Complexity/nonlinear,20,20,1.0
+E1_four_class,1min,kurtosis_Temp,Temp,Skin temperature,Time-domain/statistical,20,20,1.0
+E1_four_class,1min,meanAbsoluteValue_Acc-3,Acc-3,Accelerometer,Time-domain/statistical,20,20,1.0
+E1_four_class,1min,minimum_Acc-3,Acc-3,Accelerometer,Time-domain/statistical,20,20,1.0
+E1_four_class,1min,minimum_Temp,Temp,Skin temperature,Time-domain/statistical,20,20,1.0
+E1_four_class,1min,skewness_Temp,Temp,Skin temperature,Time-domain/statistical,20,20,1.0
+E1_four_class,1min,renyiEntropy_Acc-3,Acc-3,Accelerometer,Entropy/nonlinear,18,20,0.9
+E1_four_class,1min,fd_mean_Temp,Temp,Skin temperature,Frequency-domain,16,20,0.8
+E1_four_class,1min,sampleEntropy_Acc-1,Acc-1,Accelerometer,Entropy/nonlinear,16,20,0.8

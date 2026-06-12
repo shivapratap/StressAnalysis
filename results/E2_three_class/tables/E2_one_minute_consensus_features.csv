@@ -1,0 +1,11 @@
+Experiment,Window,feature,Channel,Modality,Feature_family,selected_in_n_folds,n_folds,frequency
+E2_three_class,1min,fd_kurtosis_Acc-3,Acc-3,Accelerometer,Frequency-domain,20,20,1.0
+E2_three_class,1min,fd_median_Acc-2,Acc-2,Accelerometer,Frequency-domain,20,20,1.0
+E2_three_class,1min,fisherInfo_Acc-1,Acc-1,Accelerometer,Complexity/nonlinear,20,20,1.0
+E2_three_class,1min,fisherInfo_Acc-2,Acc-2,Accelerometer,Complexity/nonlinear,20,20,1.0
+E2_three_class,1min,fisherInfo_Acc-3,Acc-3,Accelerometer,Complexity/nonlinear,20,20,1.0
+E2_three_class,1min,meanAbsoluteValue_Acc-3,Acc-3,Accelerometer,Time-domain/statistical,20,20,1.0
+E2_three_class,1min,renyiEntropy_Acc-3,Acc-3,Accelerometer,Entropy/nonlinear,20,20,1.0
+E2_three_class,1min,standardDeviation_Acc-2,Acc-2,Accelerometer,Time-domain/statistical,20,20,1.0
+E2_three_class,1min,fd_mean_Acc-3,Acc-3,Accelerometer,Frequency-domain,15,20,0.75
+E2_three_class,1min,standardDeviation_Acc-1,Acc-1,Accelerometer,Time-domain/statistical,13,20,0.65
