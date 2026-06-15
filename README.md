@@ -8,7 +8,7 @@ The workflow is designed for manuscript-oriented analysis, with emphasis on leak
 
 ## Repository overview
 
-The repository contains five main Python modules:
+The repository contains six main Python modules:
 
 | File | Purpose |
 | --- | --- |
@@ -17,6 +17,7 @@ The repository contains five main Python modules:
 | `tables.py` | Generates performance, statistical-comparison, feature-selection, feature-stability, modality-composition, feature-drift, and importance-shift tables. |
 | `figures.py` | Generates the cross-window performance curves, subject-level heatmap, confusion matrices, Jaccard heatmap, modality-importance plot, and accelerometer-analysis bar chart. |
 | `run_all.py` | Top-level entry point. Runs or reloads E1 and E2, saves raw result objects, and generates all tables and figures. |
+| `permutation_test.py` | Standalone permutation-test script for the 1-minute Random Forest analysis. It independently permutes class labels within each participant, reruns the final LOSO pipeline, and calculates an empirical permutation p-value for E1 and E2. |
 
 ---
 
@@ -31,6 +32,7 @@ The analysis supports the following questions:
 5. Which features are selected consistently across outer LOSO folds?
 6. How does the selected feature set change across temporal windows?
 7. How does the modality composition and model-derived importance of selected features shift over time?
+8. Is the observed 1-minute Random Forest performance greater than expected under participant-structure-preserving label permutation?
 
 ---
 
@@ -337,6 +339,48 @@ Stored results from one feature configuration must not be reused for the other f
 
 ---
 
+## Running the permutation test
+
+The permutation analysis is implemented separately in `permutation_test.py` so that it can be run independently of `run_all.py`.
+
+The test evaluates whether the observed 1-minute Random Forest macro-F1 could reasonably occur by chance. For each permutation, class labels are independently shuffled within each participant, preserving the participant structure and class balance. The complete LOSO modelling pipeline is then rerun on the permuted data.
+
+Run both E1 and E2 using the default 1000 permutations:
+
+```bash
+python permutation_test.py
+```
+
+Run only one experiment:
+
+```bash
+python permutation_test.py --experiment E1
+```
+
+or:
+
+```bash
+python permutation_test.py --experiment E2
+```
+
+For a quick validation run before launching the full analysis:
+
+```bash
+python permutation_test.py --n-permutations 5 --experiment E1
+```
+
+The corrected empirical p-value is calculated as:
+
+```text
+(number of permuted scores greater than or equal to the observed score + 1)
+/
+(number of permutations + 1)
+```
+
+The permutation test is computationally intensive because the complete LOSO pipeline, including grouped inner hyperparameter tuning, is rerun for every permutation.
+
+---
+
 ## Statistical analyses
 
 The table-generation module performs the following comparisons:
@@ -364,6 +408,17 @@ The comparisons include:
 - Holm-adjusted p-value;
 - paired Cohen's \(d\);
 - bootstrap confidence interval for the mean paired macro-F1 difference.
+
+### Permutation test
+
+The standalone `permutation_test.py` script evaluates the statistical significance of the observed 1-minute Random Forest macro-F1. It:
+
+- runs E1 and E2 separately;
+- independently permutes task labels within each participant;
+- preserves participant grouping and class balance;
+- reruns scaling, variance filtering, correlation pruning, feature selection, grouped inner tuning, and outer LOSO evaluation;
+- stores the full null distribution of permuted macro-F1 scores;
+- calculates a corrected empirical p-value using `(b + 1) / (B + 1)`.
 
 ### Between-classifier comparison
 
@@ -468,6 +523,12 @@ results/
             figure5_window_f1.png
             figure6_subject_heatmap_1min.png
             figure7_confusion_matrices_1min.png
+
+    permutation_tests/
+        permutation_E1.csv
+        permutation_E1_summary.json
+        permutation_E2.csv
+        permutation_E2_summary.json
 ```
 
 ---
@@ -489,6 +550,10 @@ results/
 | `feature_drift.csv` | Feature selection-frequency changes across windows |
 | `jaccard_matrix.csv` | Jaccard overlap of consensus feature sets across windows |
 | `modality_importance_shift.csv` | Model-derived feature importance aggregated by modality |
+| `permutation_E1.csv` | Full null distribution of permuted 1-minute RF macro-F1 values for E1 |
+| `permutation_E1_summary.json` | E1 observed score, null-distribution summary, exceedance count, settings, and empirical p-value |
+| `permutation_E2.csv` | Full null distribution of permuted 1-minute RF macro-F1 values for E2 |
+| `permutation_E2_summary.json` | E2 observed score, null-distribution summary, exceedance count, settings, and empirical p-value |
 
 ---
 
@@ -511,6 +576,7 @@ Figures are saved at 300 dpi.
 
 - Random Forest and XGBoost use `random_state=42`.
 - Bootstrap confidence intervals use a fixed seed of `0`.
+- The standalone permutation test uses a fixed random seed by default and records the seed, number of permutations, observed macro-F1, null-distribution summary, and empirical p-value in JSON output.
 - Hyperparameter tuning uses participant-grouped inner cross-validation.
 - Outer evaluation uses Leave-One-Subject-Out cross-validation.
 - Subject identifiers are sorted using a numeric-aware ordering before paired comparisons.
