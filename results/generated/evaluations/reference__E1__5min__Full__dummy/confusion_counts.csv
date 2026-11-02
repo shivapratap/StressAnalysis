@@ -1,0 +1,17 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,20,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+1,2,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+1,4,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+1,6,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+2,1,20,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+2,2,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+2,4,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+2,6,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+4,1,20,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+4,2,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+4,4,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+4,6,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+6,1,20,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+6,2,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+6,4,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy
+6,6,0,standalone_revised_v1,fresh,reference__E1__5min__Full__dummy,E1,5min,300,reference,Full,dummy

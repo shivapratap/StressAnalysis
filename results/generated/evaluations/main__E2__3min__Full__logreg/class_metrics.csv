@@ -1,0 +1,4 @@
+source_stage_code,class_label,precision,recall,f1,support,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+2,Physical,0.95,0.95,0.95,20,standalone_revised_v1,fresh,main__E2__3min__Full__logreg,E2,3min,180,main,Full,logreg
+4,Cognitive,0.6363636363636364,0.35,0.45161290322580644,20,standalone_revised_v1,fresh,main__E2__3min__Full__logreg,E2,3min,180,main,Full,logreg
+6,Emotional,0.5862068965517241,0.85,0.6938775510204082,20,standalone_revised_v1,fresh,main__E2__3min__Full__logreg,E2,3min,180,main,Full,logreg

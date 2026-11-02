@@ -1,0 +1,17 @@
+{
+  "pipeline_source_unchanged": true,
+  "compact_supplement_tables": [
+    "Table_S1.csv",
+    "Table_S2.csv",
+    "Table_S3.csv",
+    "Table_S4.csv",
+    "Table_S5.csv",
+    "Table_S6_annotation_source.csv",
+    "Table_S7_settings.csv"
+  ],
+  "descriptor_inventory_count": 35,
+  "source_pdfs": {
+    "mainpaperupdated.pdf": "d7dd0e1ab22e5dede02b1295fc9e0251fce15549bdc60be1282acb57f99314c5",
+    "Sup.pdf": "1a794293566b7383e0caf2b0395eec87baa82a1c4ca75e8fdc8b8f17c55afdd3"
+  }
+}

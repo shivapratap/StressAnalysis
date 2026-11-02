@@ -1,0 +1,326 @@
+{
+  "models": [
+    {
+      "configuration_id": "main__E1__1min__Full__rf",
+      "mean": 0.983,
+      "errors": 1
+    },
+    {
+      "configuration_id": "main__E2__1min__Full__rf",
+      "mean": 0.956,
+      "errors": 2
+    },
+    {
+      "configuration_id": "restricted__E1__1min__restricted_Full__rf",
+      "mean": 0.983,
+      "errors": 1
+    },
+    {
+      "configuration_id": "restricted__E2__1min__restricted_Full__rf",
+      "mean": 0.978,
+      "errors": 1
+    },
+    {
+      "configuration_id": "main__E1__1min__ACC-only__rf",
+      "mean": 0.917,
+      "errors": 5
+    },
+    {
+      "configuration_id": "main__E2__1min__ACC-only__rf",
+      "mean": 0.956,
+      "errors": 2
+    },
+    {
+      "configuration_id": "restricted__E1__1min__restricted_ACC-only__rf",
+      "mean": 0.867,
+      "errors": 8
+    },
+    {
+      "configuration_id": "restricted__E2__1min__restricted_ACC-only__rf",
+      "mean": 0.978,
+      "errors": 1
+    },
+    {
+      "configuration_id": "acc_simple__E1__1min__ACC-simple__rf",
+      "mean": 0.85,
+      "errors": 9
+    },
+    {
+      "configuration_id": "acc_simple__E2__1min__ACC-simple__rf",
+      "mean": 0.978,
+      "errors": 1
+    },
+    {
+      "configuration_id": "main__E1__1min__No-ACC__rf",
+      "mean": 0.752,
+      "errors": 16
+    },
+    {
+      "configuration_id": "main__E2__1min__No-ACC__rf",
+      "mean": 0.628,
+      "errors": 18
+    },
+    {
+      "configuration_id": "restricted__E1__1min__restricted_No-ACC__rf",
+      "mean": 0.725,
+      "errors": 18
+    },
+    {
+      "configuration_id": "restricted__E2__1min__restricted_No-ACC__rf",
+      "mean": 0.633,
+      "errors": 18
+    },
+    {
+      "configuration_id": "main__E1__1min__Full__rf",
+      "mean": 0.983
+    },
+    {
+      "configuration_id": "main__E2__1min__Full__rf",
+      "mean": 0.956
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__No-HR__rf",
+      "mean": 0.983
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__No-HR__rf",
+      "mean": 0.956
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__No-EDA__rf",
+      "mean": 0.983
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__No-EDA__rf",
+      "mean": 0.956
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__No-SpO2__rf",
+      "mean": 0.983
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__No-SpO2__rf",
+      "mean": 0.956
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__No-ST__rf",
+      "mean": 0.917
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__No-ST__rf",
+      "mean": 0.956
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__HR-only__rf",
+      "mean": 0.463
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__HR-only__rf",
+      "mean": 0.617
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__EDA-only__rf",
+      "mean": 0.637
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__EDA-only__rf",
+      "mean": 0.536
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__SpO2-only__rf",
+      "mean": 0.321
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__SpO2-only__rf",
+      "mean": 0.503
+    },
+    {
+      "configuration_id": "focused_modality__E1__1min__ST-only__rf",
+      "mean": 0.652
+    },
+    {
+      "configuration_id": "focused_modality__E2__1min__ST-only__rf",
+      "mean": 0.528
+    },
+    {
+      "configuration_id": "hr_spo2_exclusion__E1__1min__No-HR-SpO2__rf",
+      "mean": 0.983
+    },
+    {
+      "configuration_id": "hr_spo2_exclusion__E2__1min__No-HR-SpO2__rf",
+      "mean": 0.956
+    }
+  ],
+  "emotional": [
+    {
+      "configuration_id": "main__E1__1min__Full__logreg",
+      "correct": 20,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__ACC-only__logreg",
+      "correct": 19,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__No-ACC__logreg",
+      "correct": 17,
+      "precision": 0.708
+    },
+    {
+      "configuration_id": "main__E1__1min__Full__rf",
+      "correct": 20,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__ACC-only__rf",
+      "correct": 19,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__No-ACC__rf",
+      "correct": 16,
+      "precision": 0.8
+    },
+    {
+      "configuration_id": "main__E1__1min__Full__svm",
+      "correct": 20,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__ACC-only__svm",
+      "correct": 17,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__No-ACC__svm",
+      "correct": 17,
+      "precision": 0.739
+    },
+    {
+      "configuration_id": "main__E1__1min__Full__xgb",
+      "correct": 20,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E1__1min__ACC-only__xgb",
+      "correct": 20,
+      "precision": 0.952
+    },
+    {
+      "configuration_id": "main__E1__1min__No-ACC__xgb",
+      "correct": 14,
+      "precision": 0.636
+    },
+    {
+      "configuration_id": "main__E2__1min__Full__logreg",
+      "correct": 20,
+      "precision": 0.909
+    },
+    {
+      "configuration_id": "main__E2__1min__ACC-only__logreg",
+      "correct": 20,
+      "precision": 0.909
+    },
+    {
+      "configuration_id": "main__E2__1min__No-ACC__logreg",
+      "correct": 20,
+      "precision": 0.87
+    },
+    {
+      "configuration_id": "main__E2__1min__Full__rf",
+      "correct": 20,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E2__1min__ACC-only__rf",
+      "correct": 20,
+      "precision": 1.0
+    },
+    {
+      "configuration_id": "main__E2__1min__No-ACC__rf",
+      "correct": 18,
+      "precision": 0.9
+    },
+    {
+      "configuration_id": "main__E2__1min__Full__svm",
+      "correct": 20,
+      "precision": 0.952
+    },
+    {
+      "configuration_id": "main__E2__1min__ACC-only__svm",
+      "correct": 20,
+      "precision": 0.952
+    },
+    {
+      "configuration_id": "main__E2__1min__No-ACC__svm",
+      "correct": 20,
+      "precision": 0.909
+    },
+    {
+      "configuration_id": "main__E2__1min__Full__xgb",
+      "correct": 20,
+      "precision": 0.952
+    },
+    {
+      "configuration_id": "main__E2__1min__ACC-only__xgb",
+      "correct": 20,
+      "precision": 0.952
+    },
+    {
+      "configuration_id": "main__E2__1min__No-ACC__xgb",
+      "correct": 18,
+      "precision": 0.857
+    }
+  ],
+  "families": [
+    {
+      "family": "P1",
+      "m": 4,
+      "sign": 2,
+      "flip": 2
+    },
+    {
+      "family": "S1",
+      "m": 92,
+      "sign": 7,
+      "flip": 8
+    },
+    {
+      "family": "D1",
+      "m": 10,
+      "sign": 7,
+      "flip": 7
+    },
+    {
+      "family": "D2",
+      "m": 110,
+      "sign": 22,
+      "flip": 22
+    },
+    {
+      "family": "C1",
+      "m": 36,
+      "sign": 0,
+      "flip": 0
+    },
+    {
+      "family": "R1",
+      "m": 12,
+      "sign": 2,
+      "flip": 1
+    },
+    {
+      "family": "R2",
+      "m": 36,
+      "sign": 0,
+      "flip": 0
+    },
+    {
+      "family": "R3",
+      "m": 28,
+      "sign": 8,
+      "flip": 8
+    }
+  ]
+}

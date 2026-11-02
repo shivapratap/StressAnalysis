@@ -1,0 +1,2 @@
+f1_mean,f1_sd,f1_min,f1_max,nonperfect_participants,f1_ci_low,f1_ci_high,total_errors,errors_mean,errors_sd,errors_min,errors_max,participants_with_errors,pooled_macro_f1,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+0.6055555555555555,0.22360679774997902,0.2222222222222222,1.0,16,0.511111111111111,0.7,19,0.95,0.6048053188292994,0,2,16,0.6747444308419919,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,acc_simple__E2__3min__ACC-simple__rf,E2,3min,180,acc_simple,ACC-simple,rf

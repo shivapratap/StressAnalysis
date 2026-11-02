@@ -1,0 +1,21 @@
+fold,heldout_subject,best_params,best_inner_score,tuned,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,"{""model__C"": 0.1}",0.7647089947089947,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+2,2,"{""model__C"": 0.1}",0.822857142857143,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+3,3,"{""model__C"": 0.01}",0.8182010582010584,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+4,4,"{""model__C"": 0.1}",0.8692063492063493,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+5,5,"{""model__C"": 0.1}",0.8475853775853777,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+6,6,"{""model__C"": 0.01}",0.8037758537758538,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+7,7,"{""model__C"": 1.0}",0.804920634920635,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+8,8,"{""model__C"": 1.0}",0.8264021164021165,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+9,9,"{""model__C"": 1.0}",0.7967195767195767,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+10,10,"{""model__C"": 1.0}",0.7889947089947089,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+11,11,"{""model__C"": 1.0}",0.8153439153439154,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+12,12,"{""model__C"": 0.1}",0.8159980759980761,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+13,13,"{""model__C"": 0.1}",0.799066859066859,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+14,14,"{""model__C"": 0.1}",0.8495430495430496,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+15,15,"{""model__C"": 0.1}",0.8176382876382876,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+16,16,"{""model__C"": 0.1}",0.7843578643578644,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+17,17,"{""model__C"": 0.1}",0.7994708994708994,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+18,18,"{""model__C"": 0.1}",0.8046031746031745,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+19,19,"{""model__C"": 0.1}",0.8328042328042329,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg
+20,20,"{""model__C"": 0.1}",0.8317460317460317,True,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__Full__logreg,E2,5min,300,main,Full,logreg

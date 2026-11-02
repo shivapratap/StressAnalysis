@@ -1,0 +1,17 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,20,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+1,2,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+1,4,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+1,6,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+2,1,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+2,2,17,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+2,4,3,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+2,6,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+4,1,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+4,2,4,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+4,4,4,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+4,6,12,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+6,1,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+6,2,0,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+6,4,3,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg
+6,6,17,standalone_revised_v1,fresh,main__E1__4min__No-ACC__logreg,E1,4min,240,main,No-ACC,logreg

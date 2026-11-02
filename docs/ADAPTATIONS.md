@@ -1,0 +1,21 @@
+# Source adaptation record
+
+`SOURCE_MANIFEST.json` records byte-for-byte copies, original locations and original hashes. Preserved upstream sources are historical evidence, not runtime imports. Absolute paths inside those snapshots are intentionally unchanged; executable files use paths relative to this repository.
+
+| New implementation | Original source | Adaptation |
+|---|---|---|
+| `src/core_pipeline.py` | original corrected `core_pipeline.py` | Unchanged, including classifier grids, defaults, ordering, preprocessing, nested tuning and LOSO audit exports. The superseded pre-inner-selection engine is excluded. |
+| `src/experiments.py` | corrected `run_revision_grid.py`: `metadata`, `export_result`, execution flow | Preserve portable export calculations. Replace machine-specific frozen-root/preflight policy with relocated checksummed inputs and explicit configuration. Save CSV ledgers and fresh runtime hashes; omit pickled result objects. No numerical engine changes. |
+| `configs/revised_analysis.yaml` | frozen `ReviewerComments/STAGE1_EXECUTION_MANIFEST.json` | Retain ordered features, subsets, inputs, keys, split records, model settings, all 232 configurations and 328 contrasts. Relocate input paths and remove obsolete run-directory/status fields. JSON syntax remains valid YAML. The original freeze hash identifies the historical contract, not a claim that the relocated document has that hash. |
+| `src/statistics.py` | corrected `results_revision/statistics_v1_20261101T135656Z/revision_statistics.py` | Wrap execution in `run(input_dir, output_dir)`, relocate ledger/config paths. Replace the source's ineffective row assertion (`... or True`) with actual observation/duplicate/class checks. Preserve participant order, contrast order, formulas, tie tolerances, seeds and permutation chunking. |
+| `scripts/verify_statistics.py` | corrected `verify_statistics.py` beside the original statistical results | Relocate inputs and manifest; exit nonzero on a failed check. Preserve the separate saved-score, meet-in-the-middle, ranking and permutation implementation. |
+| `src/display/*` | `revision_figures/scripts/common.py`, `03_fig2_and_S1.py`, `04_fig3_and_S2.py`, `05_fig4.py`, `06_table1.py` | Preserve plotting logic and styling; relocate shared input/output constants and add output-directory creation. Plots read prediction-derived metrics, not cached model artwork. |
+| `src/figures.py`, `src/tables.py` | corrected ledger-to-display workflow | Portable wrappers and metric/table export from saved predictions. Compact supplement numbering S1–S5 replaces older ten-table numbering; data-generated figures remain Figures 2–4 and S1–S2. |
+| `scripts/run_all.py`, `scripts/report.py`, `scripts/python.sh` | corrected runner/launcher patterns | Portable CLIs, explicit filters, verified resume, configuration parallelism, local virtual environment and numerical-thread settings. Smoke test is separately labelled and outside scientific inventory. |
+| `scripts/verify_results.py` | new independent implementation | Recompute fixed-class F1 from confusion counts without calling the training engine or its scoring functions; compare keyed predictions, participant scores, summaries, selections, parameters, statistics and printed manuscript values. |
+| `tests/test_nested_pipeline.py` | corrected original test file | Preserved unchanged. |
+| Additional tests | new | Deliberate inner-validation and outer-test perturbations; non-greedy correlation-chain rule; exact experiment/input inventory; corrupted-prediction negative control. |
+
+Reference folders contain only portable predictions, scores, summaries, confusion counts, class metrics, selected features and best parameters; statistical and relevant supplementary CSVs are included. They do not contain old fitted models or temporary outputs. `results/generated/` is populated solely by fresh training. `docs/artwork/Figure1_protocol_and_design.pdf` is a separately maintained protocol illustration, with its WFDB annotation discrepancy/cross-check report; it is not an output of classification.
+
+No source license granting reuse of the original code was found. The author requested preparation of copies for review and publication; no new license was assigned. `LICENSE` is deliberately absent pending author choice.

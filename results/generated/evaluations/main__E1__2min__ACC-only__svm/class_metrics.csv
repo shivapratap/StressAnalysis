@@ -1,0 +1,5 @@
+source_stage_code,class_label,precision,recall,f1,support,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,Relaxation,0.6818181818181818,0.75,0.7142857142857143,20,standalone_revised_v1,fresh,main__E1__2min__ACC-only__svm,E1,2min,120,main,ACC-only,svm
+2,Physical,1.0,0.95,0.9743589743589743,20,standalone_revised_v1,fresh,main__E1__2min__ACC-only__svm,E1,2min,120,main,ACC-only,svm
+4,Cognitive,0.7619047619047619,0.8,0.7804878048780488,20,standalone_revised_v1,fresh,main__E1__2min__ACC-only__svm,E1,2min,120,main,ACC-only,svm
+6,Emotional,0.8888888888888888,0.8,0.8421052631578947,20,standalone_revised_v1,fresh,main__E1__2min__ACC-only__svm,E1,2min,120,main,ACC-only,svm

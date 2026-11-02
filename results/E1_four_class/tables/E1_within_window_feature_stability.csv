@@ -1,7 +1,0 @@
-Experiment,Window,n_folds,Unique_selected_features,Consensus_features_ge_50pct,Stable_features_ge_75pct,Universal_features_100pct,Mean_pairwise_Jaccard_across_folds
-E1_four_class,30s,20,13,10,9,8,0.8814992025518342
-E1_four_class,1min,20,15,10,10,7,0.8451355661881979
-E1_four_class,2min,20,13,10,9,7,0.8865660655134339
-E1_four_class,3min,20,13,10,9,9,0.8765550239234451
-E1_four_class,4min,20,12,9,9,8,0.8526315789473684
-E1_four_class,5min,20,14,10,9,6,0.7880382775119616

@@ -1,0 +1,17 @@
+{
+  "reviewed_pdf_renders": [
+    "Figure2",
+    "Figure3",
+    "Figure4",
+    "S1",
+    "S2"
+  ],
+  "clipping_or_overlap_found": false,
+  "reviewed_png_exports": [
+    "Figure2",
+    "Figure3",
+    "Figure4"
+  ],
+  "status": "PASS",
+  "scope": "Data-generated manuscript displays; protocol Figure1 separately maintained"
+}

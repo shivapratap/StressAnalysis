@@ -1,609 +1,183 @@
-# Multimodal Wearable Stress Classification Across Temporal Windows
+# Observation Duration and Accelerometer Dependence in Wearable Classification of Laboratory Stress-Task Conditions
 
-This repository contains the analysis pipeline for a multimodal wearable stress-classification study using subject-independent machine learning. The project evaluates how classification performance changes across temporal windows and examines the contribution, stability, and temporal evolution of physiological and movement-derived features.
+This repository examines observation duration, sensor composition and feature representation for participant-independent classification of protocol-defined laboratory stress-task conditions. It provides the corrected, fully nested analysis accompanying the revised *Scientific Reports* manuscript.
 
-The workflow is designed for manuscript-oriented analysis, with emphasis on leakage-safe outer Leave-One-Subject-Out validation, grouped hyperparameter tuning, statistical comparison, accelerometer contribution analysis, feature-selection stability, and reproducible table and figure generation.
+**Validation (2 November 2026):** all 232 evaluations were freshly rerun; 328 paired comparisons and 24 omnibus tests were regenerated. Full numerical verification and all ten tests passed. See [the reproducibility record](docs/REPRODUCIBILITY.md).
 
----
+The outcome is task-condition classification. Protocol labels are not independently validated measurements of physiological stress. Activity and session position are confounded with condition in this fixed-order experiment; high accuracy does not establish stress-specific physiology, clinical validity, a universally optimal observation duration or real-time detection latency.
 
-## Repository overview
+## Dataset
 
-The repository contains six main Python modules:
+The [PhysioNet Non-EEG Dataset for Assessment of Neurological Status, version 1.0.0](https://physionet.org/content/noneeg/1.0.0/) contains recordings from 20 healthy adults (14 male, six female; ages 19–33). Seven recorded channels represent three acceleration axes, electrodermal activity (EDA), skin temperature (Temp), heart rate (HR), and oxygen saturation (SpO2). Acceleration, EDA and temperature were sampled at 8 Hz; HR and SpO2 at 1 Hz in a separate record.
 
-| File | Purpose |
-| --- | --- |
-| `core_pipeline.py` | Core modelling engine. Implements outer Leave-One-Subject-Out cross-validation, fold-wise scaling, exact zero-variance filtering, Pearson-correlation pruning, ANOVA `SelectKBest`, group-aware inner hyperparameter tuning, model fitting, prediction, and feature-selection tracking. |
-| `experiments.py` | Defines the temporal-window files, switches between the 245-feature and 567-feature datasets, validates file and class structure, and runs the full and targeted accelerometer analyses. |
-| `tables.py` | Generates performance, statistical-comparison, feature-selection, feature-stability, modality-composition, feature-drift, and importance-shift tables. |
-| `figures.py` | Generates the cross-window performance curves, subject-level heatmap, confusion matrices, Jaccard heatmap, modality-importance plot, and accelerometer-analysis bar chart. |
-| `run_all.py` | Top-level entry point. Runs or reloads E1 and E2, saves raw result objects, and generates all tables and figures. |
-| `permutation_test.py` | Standalone permutation-test script for the 1-minute Random Forest analysis. It independently permutes class labels within each participant, reruns the final LOSO pipeline, and calculates an empirical permutation p-value for E1 and E2. |
+E1 classifies first Relaxation, Physical, Cognitive and Emotional conditions (source codes 1, 2, 4, 6; 80 observations). E2 excludes Relaxation (codes 2, 4, 6; 60 observations). Every participant contributes one observation per condition at each nominal expanding onset window: 30 s, 1, 2, 3, 4 and 5 min. Longer windows contain the shorter ones; the number of independent participants remains 20.
 
----
+The repository includes the **six original 245-feature CSV tables used in the corrected analysis**, their checksums, and portable reference prediction ledgers. No raw waveform download is required to run the models. Obtain raw waveforms, headers and annotations separately from PhysioNet if investigating the source recordings. No exact historical raw-to-feature generator is available: resampling, filtering, artefact handling, complex-estimator parameters, fractional onset rounding and boundary handling were not recovered. The scripts deliberately do not re-extract historical features. See [data/README.md](data/README.md).
 
-## Study objective
+Dataset citation: Birjandtalab J, Cogan D, Pouyan MB, Nourani M. *A Non-EEG Biosignals Dataset for Assessment and Visualization of Neurological Status*. IEEE SiPS, 2016, pp. 110–114. [doi:10.1109/SiPS.2016.27](https://doi.org/10.1109/SiPS.2016.27). Dataset [doi:10.13026/C26Q2Z](https://doi.org/10.13026/C26Q2Z). The manuscript also cites Goldberger et al., *PhysioBank, PhysioToolkit, and PhysioNet*, Circulation 101:e215–e220 (2000).
 
-The analysis supports the following questions:
-
-1. How does subject-independent stress-classification performance change across 30-second, 1-minute, 2-minute, 3-minute, 4-minute, and 5-minute windows?
-2. How do Logistic Regression, Random Forest, Support Vector Machine, and XGBoost compare across temporal windows?
-3. How much does accelerometer information contribute at the 1-minute window?
-4. Can acceleration alone support classification at the 1-minute window?
-5. Which features are selected consistently across outer LOSO folds?
-6. How does the selected feature set change across temporal windows?
-7. How does the modality composition and model-derived importance of selected features shift over time?
-8. Is the observed 1-minute Random Forest performance greater than expected under participant-structure-preserving label permutation?
-
----
-
-## Experimental analyses
-
-The pipeline runs two classification experiments.
-
-### E1 — Four-class classification
-
-Classes:
-
-| Stress Stage code | Class |
-| ---: | --- |
-| `1` | Relaxation |
-| `2` | Physical stress |
-| `4` | Cognitive stress |
-| `6` | Emotional stress |
-
-### E2 — Three-class classification
-
-Relaxation rows are removed before modelling.
-
-Classes:
-
-| Stress Stage code | Class |
-| ---: | --- |
-| `2` | Physical stress |
-| `4` | Cognitive stress |
-| `6` | Emotional stress |
-
-For each experiment, the pipeline performs:
-
-- full multimodal classification across all six temporal windows;
-- targeted 1-minute analysis using:
-  - `Full`;
-  - `No-ACC`;
-  - `ACC-only`.
-
----
-
-## Input datasets
-
-The repository supports two processed feature configurations:
-
-| Configuration | Candidate features | Description |
-| --- | ---: | --- |
-| `245` | 245 | 35 extracted features across seven signal channels |
-| `567` | 567 | 81 extracted features across seven signal channels |
-
-The seven channels are:
-
-- `Acc-1`
-- `Acc-2`
-- `Acc-3`
-- `EDA`
-- `HR`
-- `SpO2`
-- `Temp`
-
-These represent five sensor modalities:
-
-- Triaxial accelerometer
-- Electrodermal activity
-- Heart rate
-- Oxygen saturation
-- Skin temperature
-
-Each CSV must contain:
+## Repository organization
 
 ```text
-Subject
-Stress Stage
-<feature columns>
+.
+├── README.md
+├── requirements.txt            # pinned direct dependencies
+├── requirements.lock.txt       # complete tested environment
+├── configs/revised_analysis.yaml
+├── data/
+│   ├── README.md
+│   └── features/               # six unchanged input CSVs
+├── src/
+│   ├── core_pipeline.py        # corrected nested engine, preserved unchanged
+│   ├── experiments.py          # checks inputs, runs models, exports audit ledgers
+│   ├── statistics.py           # exact paired tests and duration permutations
+│   ├── figures.py              # invokes adapted manuscript plotting scripts
+│   ├── tables.py               # reconstructs metrics and compact-supplement tables
+│   └── display/                # corrected plotting sources and shared loader
+├── scripts/
+│   ├── python.sh               # local venv, one numerical thread, macOS OpenMP
+│   ├── run_all.py              # full inventory, filters, smoke test and resume
+│   ├── report.py               # statistics / tables / figures command
+│   ├── verify_results.py       # independent numerical verification, JSON report
+│   └── verify_statistics.py    # second implementation of statistical checks
+├── tests/                     # nested-fit, adversarial leakage, schema and verifier tests
+├── results/
+│   ├── reference/              # supplied corrected results; never training output
+│   ├── generated/              # fresh model outputs (ignored by Git)
+│   ├── reports/                # generated tables, plots and figure source data
+│   └── *.json                  # machine-readable validation records
+├── docs/
+│   ├── REPRODUCIBILITY.md
+│   ├── DISCREPANCIES.md
+│   ├── SOURCE_MANIFEST.json    # original-to-copy mapping and SHA-256
+│   ├── ADAPTATIONS.md
+│   ├── sources/               # supplied PDFs and scientific specifications
+│   ├── upstream/              # only relevant original source snapshots
+│   └── artwork/               # separately maintained protocol Figure 1
+└── .gitignore
 ```
 
-Feature columns must follow the naming pattern:
-
-```text
-<feature_name>_<channel>
-```
-
-Examples of supported channel suffixes are:
-
-```text
-Acc-1
-Acc-2
-Acc-3
-EDA
-HR
-SpO2
-Temp
-```
-
-All six files within a selected feature configuration must contain the same feature names in the same order.
-
----
-
-## Expected data folders
-
-The processed CSV files are organised as follows:
-
-```text
-data_245features/
-    data_30s.csv
-    data_1min.csv
-    data_2min.csv
-    data_3min.csv
-    data_4min.csv
-    data_5min.csv
-
-data_567features/
-    data_30s.csv
-    data_1min.csv
-    data_2min.csv
-    data_3min.csv
-    data_4min.csv
-    data_5min.csv
-```
-
-Both processed feature sets are included in the repository.
-
----
-
-## Selecting the 245-feature or 567-feature input
-
-Open `experiments.py` and locate:
-
-```python
-FEATURE_SET = "245"
-```
-
-Use:
-
-```python
-FEATURE_SET = "245"
-```
-
-for the 245-feature dataset, or:
-
-```python
-FEATURE_SET = "567"
-```
-
-for the 567-feature dataset.
-
-The corresponding data directory and expected feature count are selected automatically.
-
-The validation stage checks:
-
-- whether all six configured files exist;
-- whether the expected number of feature columns is present;
-- whether feature names and feature order are identical across windows;
-- whether the expected stress-stage codes are present;
-- whether the supplied human-readable class labels match the encoded class order.
-
----
+The `.yaml` configuration uses JSON syntax, a YAML 1.2 subset read with Python's standard `json` parser. It contains all ordered feature names, exact feature subsets, participant splits, 232 configurations, hyperparameter grids, estimator settings and 328 oriented contrasts. No paths into another checkout are needed at runtime.
 
 ## Installation
 
-Create a Python virtual environment and install the required packages.
+Tested on macOS arm64 with **Python 3.12.5**, NumPy 2.2.6, pandas 2.2.3, SciPy 1.15.3, scikit-learn 1.6.1, XGBoost 3.0.2 and joblib 1.5.1. Matplotlib 3.10.7 generates plots; Jinja2 supports LaTeX table export. The tested complete environment is pinned in `requirements.lock.txt`.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+From this repository root:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock.txt
+sh scripts/python.sh -m pip check
+sh scripts/python.sh -m pytest -q
 ```
 
-On Windows:
+`python3.12` must select Python 3.12.5 to match the tested interpreter. `scripts/python.sh` uses only this repository's `.venv`, sets numerical libraries to one thread, and on macOS exposes scikit-learn's bundled OpenMP library to XGBoost. On Linux the environment may require the system OpenMP runtime (`libgomp`). Cross-platform numerical agreement must be assessed with the verifier, not assumed.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+The provided supplement's Python 3.10 entry conflicts with the corrected run manifest's Python 3.12.5. The main manuscript's “earlier retained column” correlation wording also differs from the corrected upper-triangle rule. Both are documented in [docs/DISCREPANCIES.md](docs/DISCREPANCIES.md); scientific outputs are not adjusted to conceal them.
+
+## Running the experiments
+
+Run every command below from the repository root. Training reads `data/features/` and writes only under the chosen `results/` directory. Outputs are separate from immutable supplied references.
+
+1. **Small smoke test**: a fast, fully nested 20-participant LR run with six ACC-simple columns. It tests the real input/runner/export path but is outside the manuscript inventory.
+
+   ```sh
+   sh scripts/python.sh scripts/run_all.py --smoke --output results/smoke
+   ```
+
+2. **One-minute Full Random Forest**, E1 and E2, using the complete published grid and 20 outer folds:
+
+   ```sh
+   sh scripts/python.sh scripts/run_all.py --arm main --window 1min --model rf --feature-group Full --output results/generated
+   ```
+
+   Add `--experiment E1` or `--experiment E2` for one experiment. `--feature-group No-ACC` and `--feature-group ACC-only` select the corresponding principal representations. Use `--list` to inspect any filtered inventory without fitting.
+
+3. **Complete revised analysis**: all 232 evaluations, including 12 majority references. Four independent configurations can run concurrently; each uses the same two-job inner search.
+
+   ```sh
+   sh scripts/python.sh scripts/run_all.py --workers 4 --output results/generated
+   ```
+
+   Use `--workers 1` for sequential execution or limited memory. This is a substantial nested computation: 4,640 outer folds and many inner fits. The runner verifies completed output hashes and configuration/runtime identity before resuming. A failed or incompatible configuration raises an error; choose a new output directory after changing code or dependencies. It never borrows results from `results/reference/`.
+
+4. **Statistical comparisons** from the full set of fresh prediction ledgers:
+
+   ```sh
+   sh scripts/python.sh scripts/report.py statistics --input results/generated
+   sh scripts/python.sh scripts/verify_statistics.py results/generated results/generated/statistics results/generated/statistics_independent_verification.json
+   ```
+
+5. **Manuscript tables and figures** from the saved results:
+
+   ```sh
+   sh scripts/python.sh scripts/report.py tables --input results/generated --output results/reports/generated/tables
+   sh scripts/python.sh scripts/report.py figures --input results/generated --output results/reports/generated/figures
+   ```
+
+   These produce Figures 2–4 and S1–S2 (PDF/SVG/PNG), Table 1, compact Supplementary Tables S1–S5 as machine-readable tables, and their underlying data. Figures require all 232 configurations and the statistical CSVs. Protocol Figure 1 and annotation-derived Table S6 are separately maintained source/audit assets; model settings in S7 are represented by the frozen configuration, not estimated from predictions.
+
+6. **Numerical verification** against every supplied corrected configuration and statistical result:
+
+   ```sh
+   sh scripts/python.sh scripts/verify_results.py --input results/generated --report results/generated/validation.json
+   ```
+
+   This command fails on missing configurations, prediction differences, score or interval differences, missing statistics, or values outside explicit tolerances. For a deliberately partial training run, append `--allow-partial`; the report retains the missing-configuration list and does not claim complete coverage. The smoke run has its own identifier and is not a manuscript reproduction.
+
+To regenerate displays and statistics quickly **from supplied reference ledgers**, without model training:
+
+```sh
+sh scripts/python.sh scripts/report.py statistics --input results/reference --output results/recomputed_statistics
+sh scripts/python.sh scripts/verify_statistics.py results/reference results/recomputed_statistics results/statistics_independent_verification.json
+sh scripts/python.sh scripts/verify_results.py --input results/reference --audit-reference --statistics-dir results/recomputed_statistics --report results/reference_audit.json
+sh scripts/python.sh scripts/report.py tables --input results/reference --output results/reports/reference/tables
+sh scripts/python.sh scripts/report.py figures --input results/reference --output results/reports/reference/figures
 ```
 
-The required packages are listed in `requirements.txt`.
+`--audit-reference` is explicit because auditing supplied predictions is distinct from rerunning the classifiers.
 
----
+## Understanding the outputs
 
-## Models
+Each `results/<run>/evaluations/<configuration_id>/` contains portable CSVs. IDs identify arm, experiment, window, feature group and classifier. `predictions.csv` preserves participant, source row, true/predicted stage, outer fold, selected features and best parameters. `subject_scores.csv` contains fixed-class macro-F1, accuracy, errors and support for each participant. `summary.csv` contains participant means, standard deviations, ranges, percentile bootstrap intervals, pooled diagnostic F1 and error summaries.
 
-The pipeline includes the following classifiers:
+`selected_features.csv`, `inner_selected_features.csv`, inner/outer membership files, candidate tuning scores, best parameters and model feature importances document the fitting path. Inner feature records are explicitly labelled training-only reconstructions, additional to the actual candidate fits. `run.json` records configuration, software/source identity, completion status and hashes; `warnings.json` preserves modelling warnings. No pickled model is needed to inspect or verify results.
 
-| Key | Model |
-| --- | --- |
-| `logreg` | Logistic Regression |
-| `rf` | Random Forest |
-| `svm` | RBF-kernel Support Vector Machine |
-| `xgb` | XGBoost Classifier |
-| `dummy` | Majority-class Dummy baseline |
+For a participant, macro-F1 is the arithmetic mean of per-class F1 over the fixed experiment class set; undefined class F1 is zero. The reported primary measure is the arithmetic mean of these 20 participant macro-F1 scores. It differs from pooled macro-F1 over all 80 or 60 observations.
 
-The Dummy classifier is included in the full cross-window analysis as a reference baseline.
+| Representation | Candidate columns | Channels / descriptors |
+|---|---:|---|
+| Full | 245 | All seven channels, 35 descriptors each |
+| No-ACC | 140 | EDA, Temp, HR, SpO2 |
+| ACC-only | 105 | Three acceleration axes |
+| Restricted Full / No-ACC / ACC-only | 28 / 16 / 12 | Mean, median, SD, mean absolute value per included channel |
+| ACC-simple | 6 | SD and mean absolute value per acceleration axis |
+| No-HR-SpO2 | 175 | Joint omission, RF at every duration |
+| Individual omission / standalone | 210 / 35 | HR, EDA, SpO2, Temp, RF at one minute only |
 
----
+These are candidate counts before training-fold variance/correlation removal and ANOVA selection of at most ten. Duplicate elementary descriptors can reduce distinct column counts further.
 
-## Validation and preprocessing workflow
+Statistics outputs contain all 328 paired comparisons, with A-minus-B orientation, aligned participant mean/median differences, paired bootstrap intervals, positive/negative/tied counts, both exact tests and both Holm adjustments. The eight families have sizes P1=4, S1=92, D1=10, D2=110, C1=36, R1=12, R2=36, R3=28. Omnibus O1 contains 24 tie-corrected Friedman-statistic tests with 99,999 participant-wise permutations and a separate Holm adjustment. Bootstrap resamples=1,000, bootstrap seed=0, model/permutation seed=42; ties use absolute tolerance 1e-12. Nonsignificance does not establish equivalence.
 
-For each outer LOSO fold, one participant is held out as the test subject.
+## Reproducing the manuscript results
 
-The following operations are fitted using the outer training subjects only:
+The full verifier checks exact participant alignment and predictions, participant scores, aggregate means/intervals/errors, selected features and tuning parameters, every available numerical statistical column, and all 144 printed Table S1 means. It also checks the one-minute RF headline values below, both Full-minus-No-ACC effects (0.231 E1, 0.328 E2), all four E2 Full/ACC-only prediction agreements, one-minute Full RF error totals (1 and 2), and the three-minute E2 RF Cognitive→Emotional / Emotional→Cognitive counts (11 / 5).
 
-1. Standardisation using `StandardScaler`
-2. Exact zero-variance filtering
-3. Pearson-correlation pruning
-4. ANOVA F-score feature selection using `SelectKBest`
-5. Group-aware hyperparameter tuning using `GroupKFold`
-6. Final model fitting
-7. Evaluation on the held-out subject
+| One-minute RF | E1 | E2 |
+|---|---:|---:|
+| Full | 0.983 | 0.956 |
+| ACC-only | 0.917 | 0.956 |
+| No-ACC | 0.752 | 0.628 |
+| Restricted Full | 0.983 | 0.978 |
+| ACC-simple | 0.850 | 0.978 |
 
-The test subject is not used to estimate scaling parameters, identify zero-variance features, calculate feature correlations, select features, or tune model hyperparameters.
+These values are verification assertions, never generated model outputs. Full-precision comparisons use absolute tolerance 1e-12 (Friedman statistics 1e-9); printed three-decimal values allow 0.0005. Failures report configuration, metric, expected and observed values, tolerance and likely source in JSON, and the process exits nonzero.
 
-The default settings in `run_all.py` are:
+See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for tested execution, full coverage and validation status, and [docs/DISCREPANCIES.md](docs/DISCREPANCIES.md) for source inconsistencies and extraction limits. This small fixed-order cohort and shared outer-training sets limit uncertainty estimates and generalisation; no new physiological stress labels, timing-shift experiment or external validation are claimed.
 
-```python
-K_FEATURES = 10
-TUNE = True
-CORR_THRESHOLD = 0.95
-ANALYSIS_WINDOW = "1min"
-```
+## Provenance and licensing
 
-Correlation pruning is deterministic. For feature pairs exceeding the absolute correlation threshold, the later feature in the current column order is removed.
+[docs/SOURCE_MANIFEST.json](docs/SOURCE_MANIFEST.json) maps copied source files and input/reference tables to original SHA-256 values. [docs/ADAPTATIONS.md](docs/ADAPTATIONS.md) explains the changes to the corrected runner, statistics and plotting code. `docs/upstream/` preserves necessary source snapshots; historical notebooks, caches, legacy models and unrelated feature datasets are excluded.
 
----
-
-## Hyperparameter tuning
-
-Grouped inner cross-validation is used for the four primary classifiers.
-
-The configured search grids are:
-
-### Logistic Regression
-
-```python
-{"C": [0.01, 0.1, 1.0]}
-```
-
-### Random Forest
-
-```python
-{
-    "n_estimators": [100, 200],
-    "max_depth": [None, 5],
-}
-```
-
-### Support Vector Machine
-
-```python
-{
-    "C": [0.1, 1.0, 10.0],
-    "gamma": ["scale", "auto"],
-}
-```
-
-### XGBoost
-
-```python
-{
-    "learning_rate": [0.05, 0.1],
-    "max_depth": [3, 5],
-}
-```
-
-The Dummy baseline is fitted directly and is not tuned.
-
----
-
-## Running the full analysis
-
-From the repository root, run:
-
-```bash
-python run_all.py
-```
-
-When:
-
-```python
-RERUN_LOSO = True
-```
-
-the script runs the complete E1 and E2 LOSO analyses and overwrites the stored raw result objects.
-
-When:
-
-```python
-RERUN_LOSO = False
-```
-
-the script loads the existing `raw_results.joblib` files and regenerates tables and figures without repeating model fitting.
-
-Set `RERUN_LOSO = True` whenever any of the following changes:
-
-- input feature configuration;
-- processed CSV files;
-- preprocessing logic;
-- correlation threshold;
-- number of selected features;
-- model definitions;
-- hyperparameter grids;
-- class configuration.
-
-Stored results from one feature configuration must not be reused for the other feature configuration.
-
----
-
-## Running the permutation test
-
-The permutation analysis is implemented separately in `permutation_test.py` so that it can be run independently of `run_all.py`.
-
-The test evaluates whether the observed 1-minute Random Forest macro-F1 could reasonably occur by chance. For each permutation, class labels are independently shuffled within each participant, preserving the participant structure and class balance. The complete LOSO modelling pipeline is then rerun on the permuted data.
-
-Run both E1 and E2 using the default 1000 permutations:
-
-```bash
-python permutation_test.py
-```
-
-Run only one experiment:
-
-```bash
-python permutation_test.py --experiment E1
-```
-
-or:
-
-```bash
-python permutation_test.py --experiment E2
-```
-
-For a quick validation run before launching the full analysis:
-
-```bash
-python permutation_test.py --n-permutations 5 --experiment E1
-```
-
-The corrected empirical p-value is calculated as:
-
-```text
-(number of permuted scores greater than or equal to the observed score + 1)
-/
-(number of permutations + 1)
-```
-
-The permutation test is computationally intensive because the complete LOSO pipeline, including grouped inner hyperparameter tuning, is rerun for every permutation.
-
----
-
-## Statistical analyses
-
-The table-generation module performs the following comparisons:
-
-### Cross-window comparison
-
-- Friedman test across temporal windows for each classifier
-- Paired Wilcoxon signed-rank tests comparing each non-reference window with the reference window
-- Holm correction within each classifier
-- Paired Cohen's \(d\)
-- Bootstrap confidence intervals for paired mean differences
-
-The default reference window is the longest available window, normally 5 minutes.
-
-### Accelerometer contribution analysis
-
-At the 1-minute window, Random Forest performance is compared between:
-
-- `Full` and `No-ACC`
-- `Full` and `ACC-only`
-
-The comparisons include:
-
-- paired Wilcoxon signed-rank test;
-- Holm-adjusted p-value;
-- paired Cohen's \(d\);
-- bootstrap confidence interval for the mean paired macro-F1 difference.
-
-### Permutation test
-
-The standalone `permutation_test.py` script evaluates the statistical significance of the observed 1-minute Random Forest macro-F1. It:
-
-- runs E1 and E2 separately;
-- independently permutes task labels within each participant;
-- preserves participant grouping and class balance;
-- reruns scaling, variance filtering, correlation pruning, feature selection, grouped inner tuning, and outer LOSO evaluation;
-- stores the full null distribution of permuted macro-F1 scores;
-- calculates a corrected empirical p-value using `(b + 1) / (B + 1)`.
-
-### Between-classifier comparison
-
-Within each 1-minute pipeline:
-
-- Friedman omnibus test across classifiers;
-- Nemenyi post-hoc comparison.
-
-The three evaluated pipelines are:
-
-- `Full`
-- `No-ACC`
-- `ACC-only`
-
-Subject identity is checked before paired and repeated-measures statistical comparisons.
-
----
-
-## Feature-selection outputs
-
-The pipeline records selected features separately for every outer LOSO fold.
-
-The exported feature-analysis tables include:
-
-- selected feature identity;
-- held-out subject;
-- within-fold ANOVA rank;
-- ANOVA F-score;
-- ANOVA p-value;
-- actual number of selected features;
-- feature count after variance filtering;
-- feature count after correlation pruning;
-- correlation threshold;
-- selection frequency across folds;
-- consensus features;
-- within-window Jaccard stability;
-- feature drift across windows;
-- modality composition;
-- model-derived importance aggregated by modality.
-
-Consensus features are defined in the current table functions as features selected in at least 50% of outer LOSO folds.
-
----
-
-## Output structure
-
-Running `run_all.py` creates:
-
-```text
-results/
-    E1_four_class/
-        raw_results.joblib
-        run_configuration.csv
-        tables/
-            table4_long.csv
-            table4_wide_f1.csv
-            table5_accelerometer_analysis.csv
-            table6a_friedman.csv
-            table6b_wilcoxon.csv
-            table7_between_classifier.csv
-            foldwise_selected_features.csv
-            one_minute_consensus_features.csv
-            within_window_feature_stability.csv
-            modality_composition.csv
-            feature_drift.csv
-            jaccard_matrix.csv
-            modality_importance_shift.csv
-        figures/
-            jaccard_heatmap.png
-            modality_importance_shift.png
-            accelerometer_analysis_bars.png
-
-    E2_three_class/
-        raw_results.joblib
-        run_configuration.csv
-        tables/
-            table4_long.csv
-            table4_wide_f1.csv
-            table5_accelerometer_analysis.csv
-            table6a_friedman.csv
-            table6b_wilcoxon.csv
-            table7_between_classifier.csv
-            foldwise_selected_features.csv
-            one_minute_consensus_features.csv
-            within_window_feature_stability.csv
-            modality_composition.csv
-            feature_drift.csv
-            jaccard_matrix.csv
-            modality_importance_shift.csv
-        figures/
-            jaccard_heatmap.png
-            modality_importance_shift.png
-            accelerometer_analysis_bars.png
-
-    combined/
-        tables/
-            table4_combined.csv
-            table5_combined.csv
-            table6a_combined.csv
-            table7_combined.csv
-        figures/
-            figure5_window_f1.png
-            figure6_subject_heatmap_1min.png
-            figure7_confusion_matrices_1min.png
-
-    permutation_tests/
-        permutation_E1.csv
-        permutation_E1_summary.json
-        permutation_E2.csv
-        permutation_E2_summary.json
-```
-
----
-
-## Main tables
-
-| Output | Description |
-| --- | --- |
-| `table4_long.csv` | Mean macro-F1 and 95% bootstrap confidence interval for each model-window combination |
-| `table4_wide_f1.csv` | Model-by-window macro-F1 summary |
-| `table5_accelerometer_analysis.csv` | Full versus No-ACC and ACC-only comparisons at 1 minute using Random Forest |
-| `table6a_friedman.csv` | Friedman test across temporal windows for each classifier |
-| `table6b_wilcoxon.csv` | Paired window comparisons against the reference window |
-| `table7_between_classifier.csv` | Friedman and Nemenyi summary across classifiers within each 1-minute pipeline |
-| `foldwise_selected_features.csv` | Features selected in each outer LOSO fold |
-| `one_minute_consensus_features.csv` | Features selected in at least 50% of 1-minute LOSO folds |
-| `within_window_feature_stability.csv` | Feature-selection stability within each window |
-| `modality_composition.csv` | Modality composition of the consensus feature set |
-| `feature_drift.csv` | Feature selection-frequency changes across windows |
-| `jaccard_matrix.csv` | Jaccard overlap of consensus feature sets across windows |
-| `modality_importance_shift.csv` | Model-derived feature importance aggregated by modality |
-| `permutation_E1.csv` | Full null distribution of permuted 1-minute RF macro-F1 values for E1 |
-| `permutation_E1_summary.json` | E1 observed score, null-distribution summary, exceedance count, settings, and empirical p-value |
-| `permutation_E2.csv` | Full null distribution of permuted 1-minute RF macro-F1 values for E2 |
-| `permutation_E2_summary.json` | E2 observed score, null-distribution summary, exceedance count, settings, and empirical p-value |
-
----
-
-## Figures generated
-
-| Figure | Description |
-| --- | --- |
-| `figure5_window_f1.png` | E1 and E2 macro-F1 curves across temporal windows with bootstrap confidence intervals |
-| `figure6_subject_heatmap_1min.png` | Subject-wise Random Forest macro-F1 at the 1-minute window |
-| `figure7_confusion_matrices_1min.png` | Normalised LOSO-aggregated confusion matrices for LR, RF, SVM, and XGB |
-| `jaccard_heatmap.png` | Jaccard similarity between consensus feature sets across windows |
-| `modality_importance_shift.png` | Normalised modality-level feature-importance share across windows |
-| `accelerometer_analysis_bars.png` | Random Forest performance for Full, No-ACC, and ACC-only comparisons |
-
-Figures are saved at 300 dpi.
-
----
-
-## Reproducibility notes
-
-- Random Forest and XGBoost use `random_state=42`.
-- Bootstrap confidence intervals use a fixed seed of `0`.
-- The standalone permutation test uses a fixed random seed by default and records the seed, number of permutations, observed macro-F1, null-distribution summary, and empirical p-value in JSON output.
-- Hyperparameter tuning uses participant-grouped inner cross-validation.
-- Outer evaluation uses Leave-One-Subject-Out cross-validation.
-- Subject identifiers are sorted using a numeric-aware ordering before paired comparisons.
-- Input feature count, selected-feature setting, correlation threshold, analysis window, and tuning status are written to `run_configuration.csv`.
-- Missing or non-finite feature values cause the pipeline to stop with an explicit error.
-- The current pipeline does not perform imputation.
-
----
-
-## Data availability
-
-The raw data used for this analysis is publicly available from PhysioNet:
-
-https://physionet.org/content/noneeg/1.0.0/
-
-The processed 245-feature and 567-feature CSV files used by the analysis are included in this repository.
-
----
-
-## Citation
-
-```text
-To be updated
-```
-
----
-
-## Contact
-
-For questions about the analysis pipeline, reproducibility, or manuscript-related outputs, please contact Gowtham Iyer [ gowtham DOT g DOT iyer AT gmail DOT com ]
+No reusable code license was found and the author has not selected one, so no `LICENSE` file is invented. The first author must select code licensing terms before public release. PhysioNet distributes the source dataset under the Open Data Commons Attribution License v1.0; dataset attribution and terms remain applicable independently of future code licensing. The folder is prepared for author review; no Git repository, remote or publication was changed.

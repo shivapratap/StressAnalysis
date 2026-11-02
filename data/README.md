@@ -1,0 +1,9 @@
+# Modelling inputs
+
+`features/data_30s.csv`, `data_1min.csv`, …, `data_5min.csv` are unchanged copies of the exported feature tables employed by the corrected analysis. Every file has 80 rows and 247 columns: `Subject`, `Stress Stage`, then **245 predictors in their historical order**. Participant IDs are 1–20; source stages are 1=first Relaxation, 2=Physical, 4=Cognitive, 6=Emotional. E2 filters out source stage 1. Neither identifier is supplied as a predictor.
+
+Each window is a nominal expanding interval from annotated task onset. These are repeated observations of the same cohort, not additional participants. No rows have missing or non-finite predictor values. Feature columns are named `<descriptor>_<channel>`; final suffixes are Acc-1, Acc-2, Acc-3, EDA, HR, SpO2 and Temp. Exact names, order, original row keys, subsets and file SHA-256 values are specified in `configs/revised_analysis.yaml`; the runner validates them before fitting.
+
+The original extraction caller, filtering/resampling, anti-aliasing, artefact handling, estimator parameters and fractional onset/boundary rules were not recovered. The tables were not regenerated. A 6.125-s difference between the two records' lengths is not a measured onset shift; two first-relaxation stages end at 298 s. This repository reproduces the modelling of these exported tables, not an exact raw-signal processing history.
+
+Raw WFDB recordings, headers, transition annotations and participant information are available separately at https://physionet.org/content/noneeg/1.0.0/ (dataset DOI 10.13026/C26Q2Z). They are not needed for the modelling commands and are not bundled here. Source dataset terms are Open Data Commons Attribution License v1.0; see PhysioNet for the authoritative terms. Cite Birjandtalab et al., IEEE SiPS 2016, 110–114, doi:10.1109/SiPS.2016.27 and acknowledge PhysioNet.

@@ -1,7 +1,0 @@
-Experiment,Window,n_folds,Unique_selected_features,Consensus_features_ge_50pct,Stable_features_ge_75pct,Universal_features_100pct,Mean_pairwise_Jaccard_across_folds
-E2_three_class,30s,20,17,10,9,5,0.7865765813134236
-E2_three_class,1min,20,15,10,9,8,0.8298245614035087
-E2_three_class,2min,20,13,10,10,7,0.8951785057048215
-E2_three_class,3min,20,13,10,9,8,0.8543859649122806
-E2_three_class,4min,20,14,10,9,8,0.8295055821371609
-E2_three_class,5min,20,13,10,10,8,0.8893141945773525

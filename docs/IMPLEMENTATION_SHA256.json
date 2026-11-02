@@ -1,0 +1,114 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "3d8439105112c389666abe9daec566d097b78af73b08e0bfa942afbdee434165"
+  },
+  {
+    "path": "README.md",
+    "sha256": "d9821eba62ee10e4f812b79af9131f9d7a4527daeafdaf79c44fce01f9f422f5"
+  },
+  {
+    "path": "configs/revised_analysis.yaml",
+    "sha256": "a9f225925fbf040ddc007f15175a9e956659a37c4e23c1cdc35f4f8da56fc956"
+  },
+  {
+    "path": "data/README.md",
+    "sha256": "612fac4d36c33b06b6cee4804e00cca53779c8745ebd0998a2f9c70b47035dec"
+  },
+  {
+    "path": "docs/ADAPTATIONS.md",
+    "sha256": "92ce8c0e6a7b17edf542ec2dc09472100316cf1d093300d00619f0870ecb161f"
+  },
+  {
+    "path": "docs/DISCREPANCIES.md",
+    "sha256": "0b15da7f0dfa274d3ecaf0742fd4691d92e32ee08e92a22eadf64764cfcc3f70"
+  },
+  {
+    "path": "docs/REPRODUCIBILITY.md",
+    "sha256": "98a8b5c17cc7c09991f820881d0192f79ebe739087f8aee7bd5abbdf70002ed1"
+  },
+  {
+    "path": "pytest.ini",
+    "sha256": "eff97d9956310a58684c553e88d600f337f5909c4abf61bef37466c71738ebec"
+  },
+  {
+    "path": "requirements.lock.txt",
+    "sha256": "dcc5e60b74fb68199a99707d4767945a17d9abec72f511fea7f0669318599ac1"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "d3f83f46cd3209c737df07133e4a31d6f7ff4ca6b7d55840e690ea3ff7e6f6d0"
+  },
+  {
+    "path": "scripts/python.sh",
+    "sha256": "f20f7053af5d095440cef49b1ede4941ceb750af2e4dcabb2ba8977421a6ad39"
+  },
+  {
+    "path": "scripts/report.py",
+    "sha256": "4f56130674a1bb75bcae420ad00fd9c1d024d9a4509a894d455e9a664546fd1b"
+  },
+  {
+    "path": "scripts/run_all.py",
+    "sha256": "d2525ab5b4a5fecfd61a47885c3e8efb38d2b5bf74bc6322146617a651302b0e"
+  },
+  {
+    "path": "scripts/verify_results.py",
+    "sha256": "771f989770286dd34b681e15287d8025652131afa8b9e92a69d1dc4d97d84b09"
+  },
+  {
+    "path": "scripts/verify_statistics.py",
+    "sha256": "e3fd81c3bdf99c5e34dbfbc51af70dc2cbdf007536a518f5ecfc238f0cf13fa3"
+  },
+  {
+    "path": "src/core_pipeline.py",
+    "sha256": "29f3c6d33070888742dac354249f9e48124de5567299e25630c663791fe62172"
+  },
+  {
+    "path": "src/display/03_fig2_and_S1.py",
+    "sha256": "6c805a1eb7649a6618c98c87e3369c0b089128b3df0fcc162fadaac640740da1"
+  },
+  {
+    "path": "src/display/04_fig3_and_S2.py",
+    "sha256": "a1f048fecc0243e8b416664de0e2fd12b7bbd0bf0b44641c55f9e0a84dfea5a7"
+  },
+  {
+    "path": "src/display/05_fig4.py",
+    "sha256": "f7e31b8c2ee3c95374173f55b13fe06f06041450e3740fc184c3af76f2f63dda"
+  },
+  {
+    "path": "src/display/06_table1.py",
+    "sha256": "f2658fabbae804d3e98aeae3c4258181a44dd726130b405ec346ce741df2c101"
+  },
+  {
+    "path": "src/display/common.py",
+    "sha256": "ddfd48a74c99d200a9e602483295adec37131722edb38a5e0d71684f68ca3f47"
+  },
+  {
+    "path": "src/experiments.py",
+    "sha256": "de721da096acf3ee092f7f4a907c412ed14638788721a5b43253cd45b236ba58"
+  },
+  {
+    "path": "src/figures.py",
+    "sha256": "8888d33de2a5ecf109d7199e00eef0804e250496efb1eb9d5c9a6e9801e85a8b"
+  },
+  {
+    "path": "src/statistics.py",
+    "sha256": "a40429141be3887185dc22f08fb98256cafd7bcdd7de064e7a471d2824a5773d"
+  },
+  {
+    "path": "src/tables.py",
+    "sha256": "ae9053d306aa23a762ccc036b5e835b53d69dda63694e712696e814caa6d1757"
+  },
+  {
+    "path": "tests/test_leakage_perturbations.py",
+    "sha256": "34213d159dac32205960d82e45468be18bb057c8f3bf8c4e8b4a2a703e1f705a"
+  },
+  {
+    "path": "tests/test_nested_pipeline.py",
+    "sha256": "b62b2d3d663d3484656b894bcd47d360e2002e0b4d6362bdfb7d9cb3006a10bd"
+  },
+  {
+    "path": "tests/test_repository_contract.py",
+    "sha256": "42dab79af87349a432df3521fe2303ee3ac8907f9173aa5ae2ef6b58240b53a3"
+  }
+]

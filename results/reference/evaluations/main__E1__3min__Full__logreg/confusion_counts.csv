@@ -1,0 +1,17 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,20,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+1,2,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+1,4,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+1,6,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+2,1,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+2,2,19,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+2,4,1,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+2,6,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+4,1,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+4,2,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+4,4,9,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+4,6,11,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+6,1,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+6,2,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+6,4,3,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg
+6,6,17,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__Full__logreg,E1,3min,180,main,Full,logreg

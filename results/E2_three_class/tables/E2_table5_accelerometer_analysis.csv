@@ -1,3 +1,0 @@
-Comparison,Condition,Model,Full_F1,Condition_F1,Delta_F1,Cohen_d,CI_diff_lo,CI_diff_hi,wilcoxon_statistic,p_value,n_pairs,n_nonzero_pairs,n_zero_pairs,p_adj,significant
-Full vs No-ACC,No-ACC,RF,0.9555555555555555,0.5777777777777777,0.37777777777777777,1.4617030736392334,0.27222222222222225,0.49444444444444446,0.0,0.00016169238657069511,20,15,5,0.00032338477314139023,True
-Full vs ACC-only,ACC-only,RF,0.9555555555555555,0.9555555555555555,0.0,0.0,0.0,0.0,0.0,1.0,20,0,20,1.0,False

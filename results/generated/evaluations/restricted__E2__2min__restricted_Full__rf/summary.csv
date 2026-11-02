@@ -1,0 +1,2 @@
+f1_mean,f1_sd,f1_min,f1_max,nonperfect_participants,f1_ci_low,f1_ci_high,total_errors,errors_mean,errors_sd,errors_min,errors_max,participants_with_errors,pooled_macro_f1,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+0.9222222222222223,0.19446532887009352,0.3333333333333333,1.0,3,0.8333333333333333,1.0,4,0.2,0.523148363780597,0,2,3,0.932895559724828,standalone_revised_v1,fresh,restricted__E2__2min__restricted_Full__rf,E2,2min,120,restricted,restricted_Full,rf

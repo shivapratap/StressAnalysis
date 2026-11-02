@@ -1,0 +1,21 @@
+fold,heldout_subject,best_params,best_inner_score,tuned,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,"{""model__C"": 0.01}",0.7476719576719577,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+2,2,"{""model__C"": 0.1}",0.8051851851851852,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+3,3,"{""model__C"": 0.01}",0.7813756613756614,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+4,4,"{""model__C"": 0.01}",0.8201058201058201,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+5,5,"{""model__C"": 1.0}",0.6839682539682539,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+6,6,"{""model__C"": 0.01}",0.776931216931217,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+7,7,"{""model__C"": 0.1}",0.7626455026455027,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+8,8,"{""model__C"": 0.1}",0.8160846560846562,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+9,9,"{""model__C"": 0.1}",0.7789417989417989,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+10,10,"{""model__C"": 1.0}",0.7815873015873016,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+11,11,"{""model__C"": 0.1}",0.8388359788359789,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+12,12,"{""model__C"": 0.01}",0.788941798941799,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+13,13,"{""model__C"": 0.01}",0.7901058201058201,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+14,14,"{""model__C"": 0.01}",0.7697883597883598,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+15,15,"{""model__C"": 0.1}",0.7717460317460317,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+16,16,"{""model__C"": 1.0}",0.7881481481481482,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+17,17,"{""model__C"": 0.01}",0.7175132275132274,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+18,18,"{""model__C"": 0.1}",0.8003174603174603,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+19,19,"{""model__C"": 0.1}",0.7349735449735451,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg
+20,20,"{""model__C"": 0.1}",0.7667195767195767,True,standalone_revised_v1,fresh,main__E2__4min__ACC-only__logreg,E2,4min,240,main,ACC-only,logreg

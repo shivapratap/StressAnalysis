@@ -1,0 +1,17 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,18,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+1,2,0,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+1,4,2,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+1,6,0,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+2,1,1,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+2,2,19,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+2,4,0,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+2,6,0,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+4,1,4,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+4,2,1,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+4,4,7,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+4,6,8,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+6,1,0,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+6,2,0,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+6,4,6,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf
+6,6,14,standalone_revised_v1,fresh,restricted__E1__4min__restricted_ACC-only__rf,E1,4min,240,restricted,restricted_ACC-only,rf

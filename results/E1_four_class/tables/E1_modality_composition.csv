@@ -1,7 +1,0 @@
-Experiment,Window,Total_consensus_features,Accelerometer_n,Accelerometer_prop,Heart rate_n,Heart rate_prop,Oxygen saturation_n,Oxygen saturation_prop,Electrodermal activity_n,Electrodermal activity_prop,Skin temperature_n,Skin temperature_prop
-E1_four_class,30s,10,4,0.4,0,0.0,0,0.0,0,0.0,6,0.6
-E1_four_class,1min,10,6,0.6,0,0.0,0,0.0,0,0.0,4,0.4
-E1_four_class,2min,10,5,0.5,0,0.0,0,0.0,0,0.0,5,0.5
-E1_four_class,3min,10,6,0.6,0,0.0,0,0.0,0,0.0,4,0.4
-E1_four_class,4min,9,6,0.6666666666666666,0,0.0,0,0.0,0,0.0,3,0.3333333333333333
-E1_four_class,5min,10,4,0.4,2,0.2,0,0.0,0,0.0,4,0.4

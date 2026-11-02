@@ -1,0 +1,1 @@
+Tables regenerated from saved predictions. S1–S5 follow the compact six-page supplement. S6 is the separately maintained annotation audit; S7 is the frozen model-settings configuration. Table1.csv retains both exact tests and intervals.

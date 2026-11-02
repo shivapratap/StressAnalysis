@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-11-02T10:43:30.708484+00:00",
+  "python": "3.12.5",
+  "fresh_evaluations": 232,
+  "principal_evaluations": 144,
+  "outer_folds": 4640,
+  "paired_comparisons": 328,
+  "exploratory_omnibus_tests": 24,
+  "model_counts_by_arm": {
+    "main": 144,
+    "restricted": 36,
+    "focused_modality": 16,
+    "acc_simple": 12,
+    "hr_spo2_exclusion": 12,
+    "reference": 12
+  },
+  "numerical_checks": 10814,
+  "numerical_failures": 0,
+  "independent_statistical_checks": 25,
+  "tests_passed": 10,
+  "original_files_verified_unchanged": 15444,
+  "fresh_pdf_visual_comparison": "PASS",
+  "author_review_items": [
+    "Main correlation wording: any earlier column, not only retained columns",
+    "Sup S7 Python version: corrected run uses 3.12.5",
+    "Manuscript/supplement title alignment",
+    "Choose a code license before public release"
+  ],
+  "validation_report": "results/generated/validation.json"
+}

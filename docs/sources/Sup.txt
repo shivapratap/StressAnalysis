@@ -1,0 +1,287 @@
+Observation Duration and Accelerometer Dependence in Wearable Classification of
+Laboratory Stress-Task Conditions
+Gowtham G Iyer, Shivapratap Gopakumar, Radhagayathri Udhayakumar, and Chandan Karmakar
+Supplementary Information
+This supplement provides methodological details and supporting analyses for the two task-condition experiments.
+E1 includes relaxation, physical, cognitive and emotional stages (80 labelled observations per duration); E2
+includes the three active stages (60 observations). Each participant contributes one observation per condition.
+All results use participant-independent cross-validation and report participant-mean macro-F1. Labels denote
+protocol stages, not independently assessed physiological stress.
+Supplementary Methods
+Protocol and analysed observations
+The PhysioNet Non-EEG dataset contains recordings from 20 participants (14 male, six female; 19–33 years,
+mean 26.05 years) [1, 2]. All participants followed the same sequence: initial relaxation, physical task, rest, a
+40-s instruction segment, cognitive task, rest, emotional task, and final rest. The physical task included standing,
+walking at 1 mph and walking or jogging at 3 mph. The cognitive task involved counting backwards by sevens
+and a Stroop task; the emotional stage began with an anticipation interval preceding a film clip. The task-phase
+durations shown in main Fig. 1 are based on protocol documentation, not independently annotated transitions.
+Six expanding windows (30 s, 1, 2, 3, 4 and 5 min) were anchored to the annotated start of each analysed stage.
+Their contents therefore change with observation duration. The first relaxation stage was 298 s for two participants,
+slightly shorter than the nominal five-minute window. The historical rounding and boundary-handling rules
+were not recovered. Stage durations are summarised in Supplementary Table S6; the fixed sequence means that
+condition, activity and session position cannot be separated experimentally.
+Recorded channels and feature provenance
+The seven channels were three acceleration axes, electrodermal activity, temperature, heart rate (HR), and
+oxygen saturation (SpO2). Acceleration, EDA and temperature were recorded at 8 Hz; HR and SpO2 at 1 Hz in
+a separate record. The latter record is 6.125 s longer for each participant. Its temporal location and cause cannot
+be determined; this difference is not evidence of a 6.125-s onset shift.
+The revised models use the existing tables of 245 features (35 descriptors for each channel), apparently calculated
+from a 1-Hz representation. Original extraction software, resampling and filtering settings, artefact handling,
+and several estimator parameters could not be recovered. No source features were recomputed. Full contains
+245 candidate columns, ACC-only 105 and No-ACC 140. Restricted models retain the mean, median, standard
+deviation and mean absolute value (28/16/12 candidates), while ACC-simple uses standard deviation and mean
+absolute value from the three acceleration axes (six candidates). The reduced representations assess sensitivity to
+complex descriptors, not accuracy of the historical feature extraction.
+Nested evaluation and statistical analysis
+Each of 20 outer leave-one-participant-out folds held out all observations of one participant. Within the other 19
+participants, five participant-grouped folds selected hyperparameters. Standardisation, removal of zero-variance
+columns, deterministic correlation pruning (absolute Pearsonr > 0.95relative to earlier columns), and ANOVA
+F selection of at most ten features were fitted anew within each inner training fold. The selected pipeline was
+refitted on the 19 outer-training participants, then evaluated once on the held-out participant. This corrects the
+original analysis in which supervised feature selection preceded inner tuning. The candidate hyperparameters are
+listed in Supplementary Table S7.
+Macro-F1 was calculated over the fixed classes for each held-out participant and averaged across 20 participants.
+Descriptive 95% intervals were participant-percentile bootstrap intervals (1,000 resamples, seed 0). Paired effects
+were based on participant-level differences, evaluated by two-sided exact sign tests and exhaustive sign-flip tests;
+Holm adjustment was applied within eight comparison families (Supplementary Table S5). One exploratory
+omnibus duration analysis used participant-wise window-label permutations. The comparison families were
+specified during revision, not independently preregistered. The 20 outer models share training participants, and
+neither nonsignificant tests nor identical observed predictions demonstrate equivalence.
+1
+Supplementary Results
+Supplementary Table S1. Corrected performance across six observation durations.Participant-mean
+macro-F1 for all 144 Full, ACC-only and No-ACC evaluations (20 held-out participants per condition; E1: 80 observations;
+E2: 60). Bold identifies the highest observed mean in each row, including ties. Confidence intervals and error counts are
+provided in Supplementary Data 1.
+Sensor set Classifier 30 s 1 min 2 min 3 min 4 min 5 min
+E1 (four conditions)
+Full LR 0.6540.9670.869 0.762 0.825 0.767
+RF 0.6250.9830.900 0.808 0.817 0.719
+SVM 0.6580.9500.860 0.783 0.792 0.750
+XGBoost 0.6500.9670.883 0.812 0.854 0.742
+ACC-only LR 0.5120.8830.762 0.710 0.712 0.733
+RF 0.4520.9170.810 0.737 0.754 0.727
+SVM 0.5020.8350.781 0.729 0.752 0.715
+XGBoost 0.4790.9330.729 0.696 0.688 0.667
+No-ACC LR 0.583 0.6480.6940.683 0.662 0.637
+RF 0.6210.7520.706 0.675 0.687 0.708
+SVM 0.623 0.6710.8250.735 0.648 0.677
+XGBoost 0.606 0.635 0.717 0.642 0.6440.758
+E2 (three conditions)
+Full LR 0.6530.933 0.9330.656 0.744 0.781
+RF 0.8250.9560.922 0.678 0.700 0.656
+SVM 0.7000.9330.911 0.653 0.778 0.778
+XGBoost 0.7690.9560.878 0.628 0.689 0.656
+ACC-only LR 0.6780.933 0.9330.656 0.667 0.711
+RF 0.8250.9560.922 0.678 0.744 0.669
+SVM 0.6640.9330.911 0.672 0.706 0.767
+XGBoost 0.8030.9560.878 0.639 0.656 0.569
+No-ACC LR 0.5310.6940.547 0.608 0.633 0.650
+RF 0.503 0.628 0.522 0.6330.6440.619
+SVM 0.5890.7060.589 0.653 0.603 0.561
+XGBoost 0.5440.6670.5830.6670.592 0.594
+Duration and classifier consistency
+The one-minute mean was highest or tied in the Full and ACC-only configurations across all four classifiers and
+both experiments; E2 logistic regression tied at two minutes. However, paired tests did not distinguish one from
+two minutes in any Full configuration. Supplementary Fig. S1 shows the three classifiers omitted from main
+Fig. 2. Additional comparison statistics, including null findings, are retained in Supplementary Data 2.
+Feature-representation robustness
+At one minute, restricted Full RF scored 0.983 in E1 and 0.978 in E2, compared with 0.983 and 0.956 using
+the original descriptors (Supplementary Table S2). None of the 36 paired original-versus-restricted comparisons
+survived Holm adjustment; this is not evidence of equivalence. The six-feature ACC-simple model scored 0.850
+(E1) and 0.978 (E2) at one minute. Compared with Full RF, ACC-simple had lower E1 performance at 30 s and
+two minutes under the Holm-adjusted sign test (p = 0.026and p = 0.023, respectively), but not at one minute
+(p= 0.074). The detailed duration profiles appear in Supplementary Fig. S2.
+Supplementary Table S2. Feature-representation sensitivity at one minute.Random Forest participant-mean
+macro-F1 and total errors (of 80 E1 or 60 E2 observations); all models use the same nested evaluation. Candidate feature
+counts are indicated in parentheses.
+Representation E1F 1 E1 errors E2F 1 E2 errors
+Full (original) 0.983 1 0.956 2
+Full (restricted) 0.983 1 0.978 1
+ACC-only (original) 0.917 5 0.956 2
+ACC-only (restricted) 0.867 8 0.978 1
+ACC-simple (6) 0.850 9 0.978 1
+No-ACC (original) 0.752 16 0.628 18
+No-ACC (restricted) 0.725 18 0.633 18
+Physiological-channel sensitivity
+2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+E1: participant-mean
+macro-F1
+A Logistic regression
+ B Support vector machine
+ C XGBoost
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+E2: participant-mean
+macro-F1
+D
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+E
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+F
+Full (all 7 channels) ACC-only (3 axes) No-ACC (4 channels) Majority-class reference
+Supplementary Fig. S1. Observation duration and sensor composition for logistic regression, SVM and
+XGBoost.E1 occupies the upper row, E2 the lower row. Curves represent participant-mean macro-F1; bars show
+descriptive participant-bootstrap 95% intervals. Full, ACC-only and No-ACC are distinguished by line and marker style;
+the dotted baseline is the majority-class reference.
+At one minute, removing HR, EDA or SpO2 independently did not change the Full RF predictions; removing
+skin temperature lowered E1 macro-F1 from 0.983 to 0.917 but did not change E2 performance (Supplementary
+Table S3). Standalone physiological channels retained some predictive discrimination. Joint HR/SpO2 exclusion
+left the RF scores unchanged from 30 s through 3 min in both experiments, with small changes at four and five
+minutes. These are channel-exclusion comparisons, not a temporal-shift sensitivity analysis.
+Supplementary Table S3. One-minute modality analyses.Random Forest participant-mean macro-F1. “No-”
+excludes the named channel; “-only” retains only that channel. The majority-class references were 0.100 (E1) and 0.167
+(E2).
+Configuration E1 E2
+Full 0.983 0.956
+No-HR 0.983 0.956
+No-EDA 0.983 0.956
+No-SpO2 0.983 0.956
+No-ST 0.917 0.956
+HR-only 0.463 0.617
+EDA-only 0.637 0.536
+SpO2-only 0.321 0.503
+ST-only 0.652 0.528
+No-HR-SpO2 0.983 0.956
+Participant-level and Emotional-condition errors
+At one minute, Full RF made one E1 error and two E2 errors, compared with 16 and 18 errors without
+accelerometry; the participant-level error locations appear in main Fig. 4. Full and ACC-only predictions agreed
+on all 60 E2 observations for each classifier. Emotional-condition recall under all eight Full models was 20/20;
+precision varied in E2 because some non-Emotional observations were predicted as Emotional (Supplementary
+Table S4). Each condition contributes only one observation per participant; perfect recall is not repeated evidence
+of a validated emotional-stress response.
+3
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Full
+macro-F1
+A E1: four conditions
+ B E2: three active conditions
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+ACC-only
+macro-F1
+C
+ D
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+No-ACC
+macro-F1
+E
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+F
+Original features (solid, filled) Restricted elementary features (dashed, open)
+Supplementary Fig. S2. Original and restricted elementary features across durations.Random Forest
+participant-mean macro-F1 for Full, ACC-only and No-ACC in E1 (left) and E2 (right), with descriptive 95%
+participant-bootstrap intervals. Filled and open markers denote original and restricted features.
+Supplementary Table S4. One-minute Emotional classification.Each entry reports correctly identified Emotional
+observations (out of 20) and precision. A single participant contributes one Emotional observation per evaluation.
+Exp. Classifier Full ACC-only No-ACC
+E1 LR 20/20; 1.000 19/20; 1.000 17/20; 0.708
+E1 RF 20/20; 1.000 19/20; 1.000 16/20; 0.800
+E1 SVM 20/20; 1.000 17/20; 1.000 17/20; 0.739
+E1 XGBoost 20/20; 1.000 20/20; 0.952 14/20; 0.636
+E2 LR 20/20; 0.909 20/20; 0.909 20/20; 0.870
+E2 RF 20/20; 1.000 20/20; 1.000 18/20; 0.900
+E2 SVM 20/20; 0.952 20/20; 0.952 20/20; 0.909
+E2 XGBoost 20/20; 0.952 20/20; 0.952 18/20; 0.857
+4
+Statistical comparisons
+The revised analysis contains 328 participant-paired contrasts in eight families (Supplementary Table S5).
+Main Table 1 contains the four planned one-minute RF sensor contrasts; additional results are supplied in
+machine-readable form. The exploratory omnibus tests showed duration-related variation in all 16 Full/ACC-only
+classifier-by-experiment combinations and none of the eight No-ACC combinations after Holm correction. This
+contrast in outcomes is not itself a formal sensor-by-duration interaction test. No one-minute classifier pair
+survived correction, and the one- versus two-minute Full-model comparisons were not statistically distinguished.
+Supplementary Table S5. Statistical testing families.Counts of contrasts significant at Holm-adjustedp≤0.05are
+given separately for the exact sign and exhaustive sign-flip tests. P1 contains the four planned primary comparisons;
+others are exploratory or conditional analyses. The 24 exploratory omnibus tests are reported separately in
+Supplementary Data 2.
+Family Comparison groupmSign Flip
+P1 Primary one-minute RF 4 2 2
+S1 Other sensor contrasts 92 7 8
+D1 RF one-minute vs other durations 10 7 7
+D2 Other duration contrasts 110 22 22
+C1 Classifier contrasts (1 min) 36 0 0
+R1 ACC-simple vs Full RF 12 2 1
+R2 Original vs restricted RF 36 0 0
+R3 Modality tests 28 8 8
+Data quality and reproducibility
+Protocol annotations and source-signal qualifications
+The official WFDB annotations show eight stages per participant (Supplementary Table S6). A separate 40-s
+instruction stage is annotated before the Cognitive stage and was not analysed. Nominal task phases are not
+marked individually. Two participants have Emotional-stage annotations of 601–610 s, which remain unexplained.
+Initial Relaxation skin-temperature minima fall below 25◦C in all 20 participants for windows of at least one
+minute (median minimum 15.19◦C at one minute), but not at 30 s; no other task stage shows the same pattern.
+Its source is unknown. This recording-stage observation limits the interpretation of E1 and does not provide
+evidence that E2 controls for protocol order.
+Supplementary Table S6. Annotated protocol-stage durations.Median and range (seconds) across 20
+participants, from the official WFDB annotations; times refer to annotation labels, not physiological response onset.
+Protocol stage Median Range Analysed
+First relaxation 300.0 298.0–303.0 Yes
+Physical 326.1 324.1–328.1 Yes
+Rest after physical 300.1 299.1–301.1 No
+40-s instruction segment 40.1 40.1–40.1 No
+Cognitive 354.1 346.1–364.1 Yes
+Rest after cognitive 300.1 298.1–300.1 No
+Emotional 359.1 355.1–610.1 Yes
+Final rest 300.0 299.0–300.0 No
+Model settings
+Availability and limits of reproduction
+The source recordings are available from PhysioNet [1, 2]. Supplementary Data 1 contains all 232 model
+evaluations (including descriptive intervals and error counts); Supplementary Data 2 provides the 328 paired
+contrasts, and an accompanying file contains the 24 omnibus tests. A separate descriptor inventory lists the
+35 exported feature names. These machine-readable files accompany the compact supplement. The original
+245-feature extraction procedure cannot be reproduced exactly from the records available to this revision, and
+the source features were not recalculated. These limits must also be stated in the main Methods and Data
+Availability statement. Differences between the originally submitted and corrected analyses belong in the reviewer
+response; only corrected results are presented here.
+5
+Supplementary Table S7. Corrected nested evaluation and model grids.All supervised feature selection and
+preprocessing steps were fitted within each inner training fold.
+Component Specification
+Outer / inner splits LOSO, 20 outer folds; 5-fold participant-grouped inner CV on 19 training participants.
+Preprocessing / selection StandardScaler; zero-variance removal; ordered|r|>0.95pruning; ANOVA F, up to 10
+features. All fitted within inner training folds.
+Logistic regressionC∈{0.01,0.1,1}; maximum iterations 1000.
+Random Forest Trees∈{100,200}; max depth∈{None,5}; random state 42.
+RBF SVMC∈{0.1,1,10};γ∈{scale,auto}; probability estimates enabled.
+XGBoost Learning rate∈{0.05,0.1}; max depth∈{3,5}; 200 trees; row/column subsample 0.8.
+Tuning criterion Mean inner validation macro-F1; best pipeline refitted on all 19 outer-training participants.
+Software Python 3.10; scikit-learn 1.6.1; XGBoost 3.0.2; NumPy 2.2.6; SciPy 1.15.3.
+References
+[1] J. Birjandtalab, D. Cogan, M. B. Pouyan and M. Nourani. A non-EEG biosignals dataset for assessment and
+visualization of neurological status. InIEEE International Workshop on Signal Processing Systems (SiPS),
+110–114 (2016).
+[2] A. L. Goldbergeret al.PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource
+for complex physiologic signals.Circulation101, e215–e220 (2000).
+6

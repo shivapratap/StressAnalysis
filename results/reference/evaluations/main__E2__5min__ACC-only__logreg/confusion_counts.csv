@@ -1,0 +1,10 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+2,2,20,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+2,4,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+2,6,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+4,2,1,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+4,4,13,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+4,6,6,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+6,2,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+6,4,7,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg
+6,6,13,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E2__5min__ACC-only__logreg,E2,5min,300,main,ACC-only,logreg

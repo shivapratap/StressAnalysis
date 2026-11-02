@@ -1,0 +1,17 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,20,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+1,2,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+1,4,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+1,6,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+2,1,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+2,2,13,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+2,4,5,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+2,6,2,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+4,1,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+4,2,5,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+4,4,9,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+4,6,6,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+6,1,0,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+6,2,1,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+6,4,5,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb
+6,6,14,stage1_20261101_v1,stage2_contract_v1_20261101T083939897031Z,main__E1__3min__No-ACC__xgb,E1,3min,180,main,No-ACC,xgb

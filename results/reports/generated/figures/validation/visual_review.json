@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "figure": "Figure2",
+      "pdf_sha256": "89913434ea4dc7ffd4d7f49e3520f129635c4d97fb5016caa589f787bb925bd4",
+      "identical_to_visually_reviewed_render": true
+    },
+    {
+      "figure": "Figure3",
+      "pdf_sha256": "94712d840b5ec6696015147277bf96bee403875384114982085d94bcc8e08e4d",
+      "identical_to_visually_reviewed_render": true
+    },
+    {
+      "figure": "Figure4",
+      "pdf_sha256": "bab47e1e43119ba18f17d7bb3d2c6170cc77ec9c0201f925030bcdbe0525aced",
+      "identical_to_visually_reviewed_render": true
+    },
+    {
+      "figure": "S1",
+      "pdf_sha256": "ade6807bb973de8532b529cac0918e8d7d13b950ec5dd18ed719fa15e7cd4fe9",
+      "identical_to_visually_reviewed_render": true
+    },
+    {
+      "figure": "S2",
+      "pdf_sha256": "ef343745c36cc88aa30adbd0239984d5c1e67adf324c37d6ec46c8b83e3aa120",
+      "identical_to_visually_reviewed_render": true
+    }
+  ]
+}

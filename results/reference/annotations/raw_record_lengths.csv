@@ -1,0 +1,21 @@
+subject,acc_fs,acc_nsig,acc_samples,acc_seconds,hr_fs,hr_nsig,hr_samples,hr_seconds,diff_seconds,acc_dat_bytes_expected,acc_dat_bytes,hr_dat_bytes_expected,hr_dat_bytes,header_has_base_time_or_date,header_comments,checksum_hea_atr_ok,n_annotations
+1,8.0,5,18343,2292.875,1.0,2,2299,2299.0,6.125,183430,183430,9196,9196,False,# age: 30 | # gender: M | # height/cm: 177 | # weight/kg: 94,True,8
+2,8.0,5,18327,2290.875,1.0,2,2297,2297.0,6.125,183270,183270,9188,9188,False,# age: 28 | # gender: M | # height/cm: 172 | # weight/kg: 68,True,8
+3,8.0,5,18255,2281.875,1.0,2,2288,2288.0,6.125,182550,182550,9152,9152,False,# age: 28 | # gender: M | # height/cm: 177 | # weight/kg: 91,True,8
+4,8.0,5,18247,2280.875,1.0,2,2287,2287.0,6.125,182470,182470,9148,9148,False,# age: 22 | # gender: M | # height/cm: 167 | # weight/kg: 58,True,8
+5,8.0,5,18247,2280.875,1.0,2,2287,2287.0,6.125,182470,182470,9148,9148,False,# age: 30 | # gender: M | # height/cm: 182 | # weight/kg: 82,True,8
+6,8.0,5,18239,2279.875,1.0,2,2286,2286.0,6.125,182390,182390,9144,9144,False,# age: 30 | # gender: F | # height/cm: 167 | # weight/kg: 58,True,8
+7,8.0,5,18175,2271.875,1.0,2,2278,2278.0,6.125,181750,181750,9112,9112,False,# age: 33 | # gender: F | # height/cm: 157 | # weight/kg: 90,True,8
+8,8.0,5,18255,2281.875,1.0,2,2288,2288.0,6.125,182550,182550,9152,9152,False,# age: 27 | # gender: M | # height/cm: 182 | # weight/kg: 64,True,8
+9,8.0,5,18247,2280.875,1.0,2,2287,2287.0,6.125,182470,182470,9148,9148,False,# age: 25 | # gender: M | # height/cm: 177 | # weight/kg: 68,True,8
+10,8.0,5,18239,2279.875,1.0,2,2286,2286.0,6.125,182390,182390,9144,9144,False,# age: 23 | # gender: M | # height/cm: 180 | # weight/kg: 64,True,8
+11,8.0,5,20255,2531.875,1.0,2,2538,2538.0,6.125,202550,202550,10152,10152,False,# age: 26 | # gender: M | # height/cm: 170 | # weight/kg: 71,True,8
+12,8.0,5,18231,2278.875,1.0,2,2285,2285.0,6.125,182310,182310,9140,9140,False,# age: 32 | # gender: F | # height/cm: 162 | # weight/kg: 53,True,8
+13,8.0,5,18239,2279.875,1.0,2,2286,2286.0,6.125,182390,182390,9144,9144,False,# age: 29 | # gender: F | # height/cm: 167 | # weight/kg: 64,True,8
+14,8.0,5,18231,2278.875,1.0,2,2285,2285.0,6.125,182310,182310,9140,9140,False,# age: 19 | # gender: F | # height/cm: 160 | # weight/kg: 50,True,8
+15,8.0,5,18191,2273.875,1.0,2,2280,2280.0,6.125,181910,181910,9120,9120,False,# age: 23 | # gender: M | # height/cm: 165 | # weight/kg: 64,True,8
+16,8.0,5,18231,2278.875,1.0,2,2285,2285.0,6.125,182310,182310,9140,9140,False,# age: 24 | # gender: M | # height/cm: 180 | # weight/kg: 54,True,8
+17,8.0,5,18263,2282.875,1.0,2,2289,2289.0,6.125,182630,182630,9156,9156,False,# age: 23 | # gender: M | # height/cm: 167 | # weight/kg: 57,True,8
+18,8.0,5,18255,2281.875,1.0,2,2288,2288.0,6.125,182550,182550,9152,9152,False,# age: 23 | # gender: M | # height/cm: 177 | # weight/kg: 64,True,8
+19,8.0,5,18215,2276.875,1.0,2,2283,2283.0,6.125,182150,182150,9132,9132,False,# age: 22 | # gender: M | # height/cm: 167 | # weight/kg: 64,True,8
+20,8.0,5,20167,2520.875,1.0,2,2527,2527.0,6.125,201670,201670,10108,10108,False,# age: 24 | # gender: F | # height/cm: 160 | # weight/kg: 44,True,8

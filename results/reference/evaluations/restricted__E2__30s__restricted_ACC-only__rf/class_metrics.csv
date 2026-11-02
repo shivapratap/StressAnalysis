@@ -1,0 +1,4 @@
+source_stage_code,class_label,precision,recall,f1,support,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+2,Physical,0.8571428571428571,0.9,0.8780487804878049,20,stage1_20261101_v1,stage3_contract_v1_20261101T112504038279Z,restricted__E2__30s__restricted_ACC-only__rf,E2,30s,30,restricted,restricted_ACC-only,rf
+4,Cognitive,0.7647058823529411,0.65,0.7027027027027027,20,stage1_20261101_v1,stage3_contract_v1_20261101T112504038279Z,restricted__E2__30s__restricted_ACC-only__rf,E2,30s,30,restricted,restricted_ACC-only,rf
+6,Emotional,0.8181818181818182,0.9,0.8571428571428571,20,stage1_20261101_v1,stage3_contract_v1_20261101T112504038279Z,restricted__E2__30s__restricted_ACC-only__rf,E2,30s,30,restricted,restricted_ACC-only,rf

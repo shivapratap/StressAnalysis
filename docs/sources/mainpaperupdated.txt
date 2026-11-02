@@ -1,0 +1,783 @@
+Temporal Sufficiency of Multimodal Wearable Signals
+for Classifying Task-Induced Stress States
+Gowtham G Iyer1, Shivapratap Gopakumar2, Radhagayathri Udhayakumar1,*, and
+Chandan Karmakar3
+1Amrita Vishwa Vidyapeetham, Center for Wireless Networks & Applications, Amritapuri, Kerala, 690525, India
+2Amrita Vishwa Vidyapeetham, School for Sustainable Futures, Amritapuri, Kerala, 690525, India
+3Deakin University, School of Information Technology, Burwood, VIC, 3125, Australia
+*radhagayathriku@am.amrita.edu
+ABSTRACT
+Wearable sensors can distinguish laboratory stress-related tasks, but high accuracy alone does not reveal whether predictions
+rely on physiological signals or task-associated movement. We examined how observation duration and sensor composition
+affect this distinction using recordings from 20 participants performing Relaxation, Physical, Cognitive, and Emotional tasks.
+Six expanding windows (30 s to 5 min) were evaluated using fully nested leave-one-participant-out cross-validation, with and
+without the Relaxation condition. At one minute, Random Forest participant-mean macro-F1 was 0.983 using all channels and
+0.752 without acceleration in the four-condition analysis. Corresponding scores in the three-condition analysis were 0.956
+and 0.628 (paired difference, 0.328; 95% bootstrap interval, 0.222–0.450). An accelerometer-only model reproduced all 60
+held-out predictions of the full model, and the main pattern persisted with elementary signal descriptors. One minute produced
+the highest or joint-highest observed full-model performance, but was not statistically distinguished from two minutes. These
+findings reveal strong acceleration dependence in early laboratory task recognition and show why observation duration must be
+interpreted alongside task phases. Evaluating movement and physiological signals separately, with activity-matched protocols
+and independent stress measurements, can improve the validity and interpretation of future wearable stress studies.
+Introduction
+Wearable sensors can record cardiovascular, electrodermal, thermal and movement-related changes during demanding or emo-
+tionally salient activities. These measurements offer opportunities to study stress outside conventional laboratory assessments,
+but they do not measure stress directly1. Physiological arousal is not unique to stress, and body movement can reflect both the
+response to a stressor and the activity used to induce it. Furthermore, many classification studies use the experimental condition
+as the reference label, rather than an independently assessed stress response. A model can therefore discriminate labelled tasks
+accurately without establishing that it detects stress-specific physiology. Distinguishing predictive accuracy from the validity of
+the measured construct is important when interpreting wearable stress models2, 3. Studies that assess wearable signals alongside
+psychological or physiological reference measures illustrate how these questions can be investigated more directly4, 5.
+Observation duration adds another layer to this problem. Short recording windows are attractive because they could reduce
+the amount of data required for a classification, and previous work has demonstrated stress-related task discrimination using
+short segments and multimodal representations6–9. Nevertheless, a high score for a short window does not establish a minimum
+duration for physiological stress assessment or the delay of a continuously operating detector. In retrospective analyses, task
+onset is known in advance. Moreover, extending an onset-anchored window can change which activity or stimulus phase is
+included, not simply the number of samples available. The interpretation of a duration–performance curve therefore depends on
+the experimental protocol and the sensors supplied to the classifier.
+Sensor composition and task design are particularly relevant where one condition involves overt physical activity and others
+are predominantly sedentary. Acceleration may reveal posture, movement intensity or task context, yet movement can also
+change as part of a genuine response to psychosocial stress. Richer and colleagues demonstrated informative stress-related
+movement changes in an experimentally controlled setting10, whereas Aydo˘gan and Villagra Povina showed that exercise could
+elicit frequent false-stress classifications in a model trained on rest and stress conditions 11. Experimental order presents a
+separate concern, Maestroet. alreported order-dependent errors in stress and emotion recognition 12. These findings do not
+identify the source of predictive information in every dataset, but they show why task-label discrimination requires evaluation
+of activity and protocol context.
+Here we examine how observation duration, recorded sensor channels and feature representation affect participant-
+independent classification of laboratory stress-task conditions. We analyse the public PhysioNet Non-EEG recordings from
+20 participants13, 14, comparing six expanding windows (30 s and 1–5 min) anchored to annotated condition onset. The
+four-condition analysis includes the first Relaxation stage and the Physical, Cognitive and Emotional tasks; the three-condition
+analysis excludes Relaxation but does not control for differences in activity or task order. We address four exploratory questions:
+how classification varies with observation duration; how its level and temporal pattern depend on including or excluding
+acceleration; whether the patterns persist with elementary rather than complex feature descriptors; and how other channels,
+participants and classes contribute to the observed predictions. Models are evaluated using fully nested participant-grouped
+cross-validation. The protocol, window definitions and analytical comparisons are summarized in Fig. 1. The aim is to
+characterize what these wearable recordings discriminate under the labelled protocol, without equating task recognition with
+physiological stress detection.
+Background
+Previous work using the same PhysioNet Non-EEG dataset has classified relaxation and physical, cognitive and emotional
+task conditions with statistical, nonlinear or learned signal representations6, 15–18. These studies established the dataset as a
+useful benchmark for comparing feature sets and classifiers. Their reported performance values are not directly interchangeable,
+however, because the selected channels, feature definitions, class sets, windowing procedures and evaluation protocols differ. In
+particular, classification of protocol labels is a narrower outcome than independently validated detection of physiological stress.
+We therefore do not use differences in published accuracy as evidence that one model or sensor representation is intrinsically
+superior.
+Recent research has also examined alternatives to long, fixed observation epochs. Yang and colleagues evaluated multimodal
+physiological signal representations for stress-related classification, while Chouhan investigated time–frequency features and
+supervised feature selection under participant-independent validation 7, 8. Sajid and colleagues reported a wearable stress-
+recognition system evaluated using overlapping 60-second windows, emphasizing model-side efficiency and classification
+performance9. Such studies demonstrate that informative short segments are not themselves a new finding. What remains
+important is to specify whether windows are sliding, independently sampled or anchored to a known task onset, and whether
+comparisons assess classification of the same task phase. The present study focuses on expanding onset-anchored windows and
+their sensitivity to sensor and feature composition, rather than proposing a new stress classifier.
+The interpretive limits of laboratory benchmarks are also documented beyond the Non-EEG dataset. Comparisons of
+wearable modalities show that predictive contributions depend on the available signals and experimental setting19, 20. Exercise-
+challenge and movement studies demonstrate that acceleration-related information cannot automatically be classified as either
+stress-specific or irrelevant artifact 10, 11. Order effects have been observed in wearable stress and affect protocols 12, and
+evaluations across studies have reported difficulties transferring stress classifiers between datasets and devices2, 3. Against this
+literature, the contribution of the present analysis is a joint description of observation duration, accelerometer dependence,
+elementary-feature robustness and held-out participant error patterns within one fixed-order protocol. The analysis can quantify
+these associations, but cannot separate task behaviour, presentation order and physiological stress responses causally.
+Methods
+Study dataset and experimental protocol
+We conducted a retrospective analysis of the publicly available Non-EEG Dataset for Assessment of Neurological Status,
+distributed through PhysioNet13, 14. The dataset comprises recordings from 20 participants (14 male and six female; age 19–33
+years, mean 26.05 years). All participants underwent the same fixed sequence of laboratory tasks and intervening relaxation
+periods (Fig. 1). The analysed stages were the first Relaxation stage, the Physical task, the Cognitive task and the Emotional
+task; later relaxation stages and a separate approximately 40-s instruction segment preceding the Cognitive task were excluded.
+According to the source protocol, the Physical task comprised one minute of standing, two minutes of walking at 1 mph and
+two minutes of walking or jogging at 3 mph. The Cognitive task comprised three minutes of serial subtraction followed by a
+two-minute Stroop test. The Emotional task began with approximately one minute of anticipation before presentation of a
+horror-film clip. The annotation files identify the starts of the protocol stages, but not the transitions between these within-task
+phases. Thus, the phase boundaries illustrated in Fig. 1 are approximate timings from the documented protocol rather than
+participant-specific annotations.
+We defined two classification problems. Experiment 1 (E1) distinguished Relaxation, Physical, Cognitive and Emotional
+conditions. Experiment 2 (E2) distinguished only Physical, Cognitive and Emotional conditions, omitting the first Relaxation
+stage. The targets were labels assigned by the experimental protocol, not independent assessments of psychological or
+physiological stress. As condition order was the same for every participant, task identity was inseparable from session position
+and associated behaviour. In particular, omitting Relaxation in E2 did not control for movement, task order or carryover effects.
+2/14
+Observation windows and recorded signals
+We examined six nominal observation durations: 30, 60, 120, 180, 240 and 300 s. Each was anchored to the annotated beginning
+of an analysed stage and contained the preceding shorter windows. These durations sampled the progression from the initial
+portion of a task to its nominal five-minute interval; they were not defined as physiological response thresholds. At each
+duration, a participant contributed one feature observation per analysed condition, giving 80 labelled observations (20 per class)
+in E1 and 60 (20 per class) in E2. The same participants contributed to both experiments and to all six durations. The unit of
+independent participant-level evaluation therefore remainedn=20, not the number of condition observations or windows.
+The source recordings contain seven channels representing five sensing modalities: three acceleration axes (Acc-1, Acc-
+2 and Acc-3), electrodermal activity (EDA), skin temperature, heart rate (HR) and peripheral oxygen saturation (SpO 2).
+Acceleration, EDA and temperature were recorded together at 8 Hz; HR and SpO2 were provided in a separate 1-Hz record.
+Protocol-stage annotation indices refer to the 8-Hz recording. The original analysis assumed a common start between the two
+records, but their absolute temporal alignment could not be established. In every participant, the HR/SpO2 record was 6.125 s
+longer than the acceleration/EDA/temperature record. This difference in record length does not establish an onset offset of
+6.125 s, and its location and cause remain unknown.
+The observation intervals were nominal rather than verified condition-pure signal excerpts in every case. In two participants,
+the first Relaxation stage lasted 298 s according to the source annotations, slightly less than the 300-s observation interval. The
+historical conversion of fractional-second annotation times to feature-table indices, and the handling of any interval extending
+beyond its annotated stage, could not be recovered. The verified annotation durations are summarised in Supplementary
+Table S6.
+Feature representations and sensor configurations
+Earlier studies using these recordings have examined statistical and nonlinear features and temporal segmentation6, 15, 16. All
+analyses in the present study used the six existing feature tables generated for the original study, one for each observation
+duration. Each table contained 80 observations and 245 candidate descriptors: 35 descriptors for each of the seven recorded
+channels. The descriptors included amplitude and distribution summaries, sign and peak measures, entropy and complexity
+measures, fractal or scaling measures, and summaries of derived frequency-domain representations. Related descriptor families
+have been used in biomedical signal analysis 21–23. The original study described feature extraction from a common 1-Hz
+representation; properties of the exported tables are consistent with that sampling interval. However, the original feature-
+generation software and several processing choices—including the resampling and anti-aliasing method, filtering, artefact
+handling, and parameters for complex estimators—could not be recovered. The present revision did not re-extract features from
+the raw recordings. No missing or non-finite entries were present in the exported feature tables, but this does not establish
+whether samples were removed or imputed before their creation.
+To examine sensor dependence, we constructed three feature configurations:Full, containing all 245 candidates;No-ACC,
+containing the 140 candidates from EDA, temperature, HR and SpO2; andACC-only, containing the 105 candidates from the
+three acceleration axes. Each configuration was fitted as a separate model, including its own training-fold preprocessing and
+feature selection. No-ACC excludes measured acceleration but does not remove physiological changes associated with activity.
+To assess whether the principal pattern depended on complex candidate descriptors, we also usedrestrictedrepresentations
+containing only mean, median, standard deviation and mean absolute value for each included channel. These yielded 28, 16 and
+12 candidate columns for restricted Full, No-ACC and ACC-only, respectively. A furtherACC-simplerepresentation comprised
+six candidates: standard deviation and mean absolute value for each of the three acceleration axes. These features can reflect
+orientation and gravity as well as movement. Because all reduced representations were drawn from the original feature tables,
+these analyses test sensitivity to feature choice rather than the correctness of the historical feature calculations.
+The principal grid compared E1 and E2 across six durations, three sensor configurations and four classifiers (144 evaluations).
+Additional Random Forest (RF) analyses examined the restricted feature representations at every duration, ACC-simple at every
+duration, joint exclusion of HR and SpO2 at every duration, and individual physiological-channel omission and standalone-
+channel models at one minute. Channel exclusion was not a test of temporal misalignment: the excluded streams were removed,
+not shifted relative to the others. Extended model results are provided in Supplementary Tables S1–S3 and Supplementary
+Data 1.
+Nested participant-independent classification
+We evaluated logistic regression24, RF25, radial-basis-function support vector machine (SVM)26 and XGBoost27 under outer
+leave-one-participant-out cross-validation (LOSO). In each of 20 outer folds, all observations belonging to one participant
+were held out, and model development used only the other 19 participants. Hyperparameters were selected using five-fold
+participant-grouped cross-validation within those 19 participants; no individual appeared in both the training and validation
+partitions of an inner fold. Separating model selection from outer performance estimation follows established recommendations
+3/14
+for avoiding selection-related optimism28, 29.
+Each candidate model was implemented as a pipeline fitted afresh on the training portion of each inner fold. The successive
+steps were standardisation to zero mean and unit variance; removal of zero-variance columns; deterministic, single-pass
+pruning of columns whose absolute Pearson correlation with an earlier retained column exceeded 0.95; univariate ANOV A
+F-test selection of the k=min(10,p) highest-ranked surviving columns, where p is their number; and classifier fitting. The
+mean inner-validation macro-F1 determined the selected hyperparameters. The complete pipeline was then refitted on all 19
+outer-training participants and used once to predict the held-out participant. Hyperparameter grids, fixed settings and software
+versions are given in Supplementary Table S7.
+The original submission had applied supervised feature selection to the entire outer-training set before inner hyperparameter
+tuning. In that arrangement, labels from inner-validation participants influenced which features were offered to the tuner. The
+corrected evaluation reported here instead refitted supervised selection within each inner-training fold, together with all other
+learned transformations. Every sensor and feature configuration was evaluated using this corrected procedure. A majority-class
+classifier, fitted on the corresponding training data, provided a reference score but was not considered one of the four principal
+classifiers.
+Performance measures and statistical analysis
+For each held-out participant, macro-F1 was computed across the fixed class set of the relevant experiment (four classes in E1
+and three in E2), assigning zero to a class with an undefined F1 score. The primary summary was the arithmetic mean of these
+20 participant-specific macro-F1 values, giving equal weight to each participant. This estimand differs from macro-F1 calculated
+after pooling all held-out observations. We also examined the number of incorrect condition assignments, class-specific
+precision and recall, and the participants contributing those errors. The majority-class reference yielded participant-mean
+macro-F1 values of 0.100 in E1 and 0.167 in E2.
+Descriptive 95% intervals for participant-mean macro-F1 were obtained from 1,000 percentile-bootstrap resamples of the
+20 participants (random seed 0), using the percentile-bootstrap approach30. For a paired model comparison, we calculated the
+difference in macro-F1 separately for each participant and then averaged the 20 differences. We reported a 95% participant-
+bootstrap interval for that paired mean, along with the numbers of participants whose scores were higher, lower or unchanged.
+Inference used a two-sided exact sign test excluding tied scores and, as a complementary analysis, an exhaustive two-sided
+sign-flip test of the mean paired difference. Both tests were reported irrespective of their results. The intervals and tests concern
+the evaluated cohort and do not account fully for the shared training data among outer LOSO fits.
+Holm adjustment31 was applied separately within eight defined comparison families. The four one-minute RF Full-versus-
+No-ACC and Full-versus-ACC-only comparisons in E1 and E2 formed the primary family (P1). The remaining families covered
+other sensor comparisons (S1), one-minute-versus-other-duration comparisons for Full RF (D1) and other model/configuration
+combinations (D2), one-minute classifier comparisons (C1), ACC-simple comparisons (R1), original-versus-restricted feature
+comparisons (R2), and physiological-channel sensitivity comparisons (R3). These eight families contained 328 paired contrasts
+in total. In an additional exploratory analysis, we assessed variation across all six durations for each of the 24 experiment–
+sensor–classifier combinations using a tie-corrected Friedman statistic32 with 99,999 participant-wise permutations of window
+labels, followed by Holm adjustment across those 24 tests. The testing families were specified during revision, after the
+originally submitted results were available; they do not constitute independent preregistration. The one-minute comparisons
+against other durations were exploratory and informed by the observed performance pattern. Full details and results are provided
+in Supplementary Table S5 and Supplementary Data 2.
+The expanding observation windows overlap, the two experiments reuse participants, and the outer models share training
+individuals. We therefore interpret comparisons as characterisations of performance in this cohort under the recorded protocol.
+A nonsignificant contrast, or identical predictions in the observed sample, was not taken to establish equivalence. No equivalence
+or non-inferiority margin was specified.
+Reproducibility and methodological provenance
+The corrected analysis used fixed input feature tables and retained participant-linked predictions, fitted-model settings and
+model-comparison outputs for each evaluated configuration. The supplementary files provide the complete model-level results,
+paired statistical comparisons and exploratory duration tests; Supplementary Table S7 lists the principal software settings. The
+corrected modelling and statistical procedures can be reproduced from the supplied feature tables and corresponding analysis
+code, subject to access to the final released version. By contrast, exact regeneration of the 245 original feature values from raw
+signals is not currently possible from the recovered processing records. This distinction defines the reproducibility boundary of
+the present study and is reflected in the Data and Code Availability statements.
+4/14
+Results
+Classification across observation durations
+We classified protocol-defined laboratory conditions from six onset-anchored observation windows (30 s and 1, 2, 3, 4, and 5 min)
+in recordings from 20 participants. Experiment 1 (E1) included Relaxation, Physical, Cognitive, and Emotional conditions,
+whereas Experiment 2 (E2) included the three active conditions. Each participant contributed one labelled observation per
+condition at each duration (80 in E1 and 60 in E2). Performance was summarized as the mean of participant-specific macro-F1
+scores under fully nested leave-one-participant-out evaluation. The fixed task sequence and the task phases incorporated by
+longer windows are illustrated in Fig. 1.
+With all seven channels, the highest observed mean occurred at one minute for each of the four classifiers in both experiments,
+with a tie at two minutes for logistic regression in E2 (Supplementary Table S1). At one minute, the Full models achieved
+macro-F1 scores of 0.967, 0.983, 0.950, and 0.967 in E1 for logistic regression, random forest (RF), support vector machine,
+and XGBoost, respectively. The corresponding E2 scores were 0.933, 0.956, 0.933, and 0.956. No classifier-pair difference at
+one minute survived Holm correction (Supplementary Table S5; Supplementary Data 2). The following analyses use RF to
+present the main duration and sensor comparisons; the other classifiers are shown in Supplementary Fig. S1.
+Accelerometer dependence across observation durations
+At one minute, excluding the three accelerometer axes markedly reduced RF classification performance (Fig. 2; Table 1). In E2,
+the participant-mean macro-F1 decreased from 0.956 with all seven channels (Full) to 0.628 without acceleration (No-ACC).
+The mean participant-paired difference was 0.328 (95% bootstrap interval, 0.222–0.450): 14 participants scored higher with
+Full, none scored lower, and six were tied (Holm-adjusted exact sign-test p=0.00049 ). In E1, Full scored 0.983 and No-ACC
+0.752, a paired difference of 0.231 (95% interval, 0.138–0.344; 11 higher, none lower, nine tied; adjustedp=0.0029).
+Table 1.Participant-paired one-minute Random Forest comparisons between sensor configurations.E1 comprises four
+task conditions and E2 the three active conditions (n=20 participants in each). Full uses all seven recorded channels, No-ACC
+omits the three accelerometer axes, and ACC-only retains only them. Macro-F1 is the mean of participant-specific macro-F1
+scores for configurations A and B. ∆ is the mean participant-paired difference (A − B), with the percentile participant-bootstrap
+95% interval (1 000 resamples) in brackets. Counts give the number of participants whose score was higher with A, lower with
+A, or identical. Adjusted p values are from two-sided exact sign tests (identical scores excluded) with Holm correction across
+the four comparisons. Nonsignificant differences, including identical scores, do not establish equivalence. The comparisons
+were specified during the revision; results describe this cohort and fixed-order protocol.
+Experiment Comparison (A−B) Macro-F 1 (A / B)∆[95% CI] Higher / lower / tied Holm-adjustedp
+E1 Full−No-ACC 0.983 / 0.752+0.231 [0.138, 0.344] 11 / 0 / 9 0.0029
+E1 Full−ACC-only 0.983 / 0.917+0.067 [0.017, 0.133] 4 / 0 / 16 0.25
+E2 Full−No-ACC 0.956 / 0.628+0.328 [0.222, 0.450] 14 / 0 / 6 0.00049
+E2 Full−ACC-only 0.956 / 0.956 0.000 [0.000, 0.000] 0 / 0 / 20 1.0
+Acceleration alone yielded a one-minute RF macro-F1 of 0.956 in E2 and 0.917 in E1. In E2, Full and ACC-only RF made
+the same predictions for all 60 held-out observations; the same complete agreement occurred with the other three classifiers. In
+E1, Full exceeded ACC-only RF by 0.067 on average (95% interval, 0.017–0.133), but scores differed for only four participants
+(four higher with Full, 16 tied; adjusted exact sign-test p=0.25 ). Prediction agreement in E2 and the nonsignificant E1 test do
+not establish equivalence between sensor configurations.
+The temporal profiles also differed by configuration. Full RF declined between one and five minutes from 0.983 to 0.719 in
+E1 and from 0.956 to 0.656 in E2; ACC-only RF declined from 0.917 to 0.727 and from 0.956 to 0.669, respectively. The
+No-ACC RF means varied less consistently, ranging from 0.621 to 0.752 in E1 and from 0.503 to 0.644 in E2, with the highest
+E2 mean at four minutes. Similar Full and ACC-only early-window patterns were observed for the other classifiers, whereas the
+No-ACC peak duration depended on the classifier (Supplementary Table S1; Supplementary Fig. S1).
+Exploratory omnibus comparisons across durations detected variation after Holm correction in all 16 Full or ACC-only
+classifier–experiment combinations, but in none of the eight No-ACC combinations (adjusted p≤0.0007 and minimum
+adjusted p=0.160 , respectively; accompanying omnibus-results file). This difference in testing outcomes is not a formal test
+of a sensor-by-duration interaction. In paired exploratory comparisons, Full RF at one minute was not distinguished from
+two minutes in either E1 (adjusted p=0.250 ) or E2 (p=0.625 ); it was also not distinguished from 30 s in E2 ( p=0.188 ;
+Supplementary Data 2). Thus, one minute was a high-performing observed duration, but its superiority over nearby windows
+was not established.
+5/14
+A Fixed-order protocol followed by all 20 participants (stage annotations verified using the official WFDB reader)
+Relaxation
+300 s
+(298–303)
+nominal 5-min
+analysis interval
+Physical
+326 s
+(324–328)
+nominal 5-min
+analysis interval
+Rest
+300 s
+(299–301)
+40-s mini-emotional
+segment (instructions)
+Cognitive
+354 s
+(346–364)
+nominal 5-min
+analysis interval
+Rest
+300 s
+(298–300)
+Emotional
+359 s
+(355–610)
+nominal 5-min
+analysis interval
+Rest
+300 s
+(299–300)
+Bar width = median annotated stage duration; median (min–max) in s.
+Only Relaxation, Physical, Cognitive and Emotional stages are analysed; Rest stages are not.
+0 300 600 900 1200 1500 1800 2100
+Schematic session time (s; cumulative median durations)
+B Nominal onset-anchored windows add signal and, within each task, additional documented task phases
+30 s
+1 min
+2 min
+3 min
+4 min
+5 min
+Documented task phases (nominal durations; boundaries approximate, not annotated)
+Physical Standing
+≈1 min Walking, 1 mph  (≈2 min) Walking/jogging, 3 mph  (≈2 min)
+Cognitive Counting backwards by sevens  (≈3 min) Stroop test  (≈2 min)
+Emotional Anticipation
+≈1 min Film clip  (first ≈4 min within window)
+0 60 120 180 240 300
+Nominal time since annotated condition onset (s)
+C Analytical flow
+1  Data
+20 participants
+7 channels
+245 features
+6 windows
+2  Targets
+E1: 4 conditions
+E2: 3 conditions
+80 / 60 labelled
+observations (one per
+participant per
+condition)
+3  Sensor sets
+candidate features
+4  Nested LOSO
+Outer: hold out one
+participant
+Inner: 5-fold
+participant-grouped
+CV; preprocessing,
+feature selection and
+hyperparameter tuning
+within training folds
+5  Outcome
+Participant-mean
+macro-F1
+RF primary;
+LR, SVM, XGBoost
+Full  245
+ACC-only  105
+No-ACC  140
+Robustness: restricted elementary features (28 / 16 / 12 candidates)
+and ACC-simple (6 features), evaluated with the same nested design
+Figure 1.Experimental protocol, nominal observation windows and analytical design.(A) Fixed-order stage sequence
+followed by all 20 participants, from the official WFDB annotation files. Bar widths are median annotated stage durations
+(minimum–maximum beneath); the time axis is a schematic of cumulative median durations, not any participant’s timestamps.
+Only the first Relaxation stage and the Physical, Cognitive and Emotional stages were analysed; Rest stages and the 40-s
+mini-emotional (instruction) segment were not. Each five-minute analysis interval is nominal: the first 300 s counted from the
+annotated stage onset. Annotated stages lasted 298–610 s, the first Relaxation stage was 298 s in two participants, and the two
+recording streams differ in length by an unlocated 6.125 s. (B) Windows of 30 s and 1–5 min nested at the nominal onset, with
+the task phases described in the public protocol documentation: Physical, standing (≈1 min), walking at 1 mph (≈2 min),
+walking/jogging at 3 mph (≈2 min); Cognitive, counting backwards by sevens (≈3 min), Stroop test (≈2 min); Emotional,
+anticipation (≈1 min), then a film clip. Phase boundaries are positioned from documented durations; they are approximate and
+were not individually annotated, so they may not coincide with actual transitions. Longer windows therefore contain more
+samples and, for some conditions, different task phases. (C) Analytical design: 20 participants, seven channels and 245 features
+per window; E1 (four conditions, 80 labelled observations) and E2 (three conditions, 60 observations), one observation per
+participant per condition; Full (245), ACC-only (105) and No-ACC (140) candidate features; fully nested
+leave-one-participant-out evaluation, with preprocessing, feature selection and hyperparameter tuning (inner five-fold
+participant-grouped cross-validation) performed within training folds; participant-mean macro-F1 (Random Forest primary).
+The restricted-feature analysis (28/16/12 candidates) and ACC-simple (six features) use the same design.
+6/14
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Participant-mean macro-F1 (RF)
+A
+0.100
+E1: four conditions
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+B
+0.167
+E2: three active conditions
+Full (all 7 channels) ACC-only (3 axes) No-ACC (4 channels) Majority-class reference
+Figure 2.Observation duration, sensor configuration and task-condition classification.Participant-mean macro- F1 from
+fully nested leave-one-participant-out Random Forest evaluation (n=20 participants) across six onset-anchored windows for
+(A) E1, four conditions, and (B) E2, three active conditions. Full uses all seven recorded channels, No-ACC omits the three
+accelerometer axes, and ACC-only retains only them. Markers are observed values joined between the six durations; small
+horizontal offsets prevent overlap. Error bars are percentile bootstrap 95% intervals over participants (1 000 resamples); they
+are descriptive, are not tests of paired differences, and the models share overlapping training data. The shaded band marks the
+one-minute window for reference and does not indicate an established optimum. The dotted line is the majority-class reference.
+Results describe this cohort and a fixed-order laboratory protocol. Other classifiers: Supplementary Fig. S1.
+Robustness to elementary feature representations
+We examined whether the sensor-dependent pattern persisted when the original descriptors were restricted to mean, median,
+standard deviation, and mean absolute value for each channel. The resulting RF candidate sets contained 28, 16, and 12 features
+for Full, No-ACC, and ACC-only, respectively, compared with 245, 140, and 105 original features. At one minute, restricted
+Full achieved macro-F1 of 0.983 in E1 and 0.978 in E2, compared with 0.983 and 0.956 using the original features (Fig. 3;
+Supplementary Table S2). Restricted ACC-only scored 0.867 and 0.978, whereas restricted No-ACC scored 0.725 and 0.633 in
+E1 and E2, respectively.
+A six-feature ACC-simple representation using only the standard deviation and mean absolute value of each acceleration axis
+achieved one-minute RF macro-F1 of 0.850 in E1 and 0.978 in E2. None of the 36 original-versus-restricted paired comparisons
+survived Holm correction, although differences varied across durations and sensor sets (Supplementary Fig. S2; Supplementary
+Data 2). For example, at 30 s in E1, restricted Full scored 0.779 compared with 0.625 for the original representation. These
+results show that the principal one-minute accelerometer-dependent pattern was retained with elementary descriptors. They do
+not demonstrate statistical equivalence of representations or validate the historical extraction of the original complex features.
+Contribution of non-accelerometer modalities
+At one minute, removing HR, EDA, or SpO 2 individually left the Full RF predictions unchanged in both experiments (E1
+macro-F1 =0.983 ; E2, 0.956). Removing skin temperature reduced E1 performance to 0.917 but did not change E2 performance
+(Supplementary Table S3). Single-modality RF models retained some predictive information, with macro- F1 ranging from
+0.321 (SpO2) to 0.652 (temperature) in E1 and from 0.503 (SpO2) to 0.617 (HR) in E2; the respective majority-class references
+were 0.100 and 0.167. Joint exclusion of HR and SpO2 also left the one-minute RF predictions unchanged. These exclusions
+do not test the effect of shifting the recordings in time.
+The exported features showed an unusual temperature pattern in the initial Relaxation condition: the one-minute minimum
+was below 25 ◦C for all 20 participants, but not in the other analysed conditions (Supplementary Information, Data quality
+and reproducibility). The underlying cause was not established. This observation is relevant to the interpretation of the
+four-condition E1 comparisons.
+Participant-level and class-specific errors
+At one minute, Full RF made one error among 80 E1 observations and two among 60 E2 observations (Fig. 4). The E1 error
+was a Physical observation classified as Cognitive. E2 contained one Physical-to-Cognitive and one Cognitive-to-Physical error.
+7/14
+0.0 0.2 0.4 0.6 0.8 1.0
+Participant-mean macro-F1 (RF, 1 min)
+Full, original (245)
+Full, restricted (28)
+ACC-only, original (105)
+ACC-only, restricted (12)
+No-ACC, original (140)
+No-ACC, restricted (16)
+ACC-simple (6)
+E1: four conditions
+0.0 0.2 0.4 0.6 0.8 1.0
+Participant-mean macro-F1 (RF, 1 min)
+E2: three active conditions
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+−0.4
+−0.2
+0.0
+0.2
+0.4
+Restricted − original
+participant-mean macro-F1
+ E1: four conditions
+30 s 1 min 2 min 3 min 4 min 5 min
+Observation duration
+E2: three active conditions
+A
+B
+Full
+ACC-only
+No-ACC
+ACC-simple
+Original features
+Restricted features
+Majority-class reference
+Figure 3.Robustness of the accelerometer-dependence pattern to simpler feature representations.(A) One-minute
+participant-mean macro-F1 of Random Forest models using the original descriptors (filled markers; 245, 105 and 140 candidate
+features for Full, ACC-only and No-ACC) or restricted elementary descriptors (open markers; 28, 12 and 16 candidates), and
+ACC-simple (six accelerometer descriptors), for E1 and E2. Bars are percentile bootstrap 95% intervals over 20 participants;
+slate lines join paired original and restricted values; dotted lines show the majority-class reference. (B) Paired difference
+(restricted minus original) in participant-mean macro-F1 at each duration, with participant-paired bootstrap 95% intervals.
+None of the 36 restricted-versus-original comparisons remained significant after Holm correction; this does not establish
+equivalence of the feature sets. The analysis is exploratory and was specified during the revision. Full original-versus-restricted
+curves: Supplementary Fig. S2.
+8/14
+Thus, 19 of 20 participants in E1 and 18 of 20 in E2 had no Full RF classification errors across their respective conditions.
+Without acceleration, RF made 16 E1 errors affecting 12 participants and 18 E2 errors affecting 15 participants. ACC-only RF
+made five and two errors, respectively.
+R P C E
+P01
+P02
+P03
+P04
+P05
+P06
+P07
+P08
+P09
+P10
+P11
+P12
+P13
+P14
+P15
+P16
+P17
+P18
+P19
+P20
+C
+E1 · Full
+1 error, 1 participant
+R P C E
+C E
+C
+C
+P
+C
+P
+E E C
+P P
+P
+E
+C
+P
+E1 · No-ACC
+16 errors, 12 participants
+P C E
+P
+C
+E2 · Full
+2 errors, 2 participants
+P C E
+E
+P
+C
+P
+C
+P
+P
+C P
+C
+C E P
+C
+C
+C
+P
+C
+E2 · No-ACC
+18 errors, 15 participants
+R P C E
+Predicted condition
+Relaxation (n = 20)
+Physical (n = 20)
+Cognitive (n = 20)
+Emotional (n = 20)
+20 0 0 0
+0 19 1 0
+0 0 20 0
+0 0 0 20
+E1 · Full · 1 min
+P C E
+Predicted condition
+Physical (n = 20)
+Cognitive (n = 20)
+Emotional (n = 20)
+19 1 0
+1 19 0
+0 0 20
+E2 · Full · 1 min
+P C E
+Predicted condition
+Physical (n = 20)
+Cognitive (n = 20)
+Emotional (n = 20)
+20 0 0
+0 9 11
+0 5 15
+E2 · Full · 3 min
+0.0 0.2 0.4 0.6 0.8 1.0
+Row-normalised fraction (cell text = count)
+A
+Rows: held-out participants; columns: true condition (R Relaxation, P Physical, C Cognitive, E Emotional).
+Pale cell = correct; dark cell = misclassified, letter = predicted condition. One observation per participant per condition.
+B C
+Figure 4.Participant-level and class-specific classification errors.(A) Held-out classification of each participant’s
+one-minute observation in each condition for Full and No-ACC Random Forest models in E1 and E2. Pale cells are correct,
+dark cells are errors, and the letter gives the predicted condition (R, Relaxation; P, Physical; C, Cognitive; E, Emotional). (B)
+Confusion matrices for the one-minute Full Random Forest models; cell text gives raw counts and shading the row-normalised
+fraction. (C) The same model at three minutes in E2: all 20 Physical observations were classified correctly, 11 Cognitive
+observations were classified as Emotional, and five Emotional observations as Cognitive. Each class contains 20 observations,
+one per participant, so the perfect one-minute Emotional recall reflects 20 observations rather than repeated independent
+evidence. Error patterns describe classifier output under this fixed-order protocol and do not identify a physiological or
+behavioural cause.
+For the Emotional condition, one-minute Full RF recall and precision were both 20/20 in E1 and E2. All four Full classifiers
+identified the 20 Emotional observations in each experiment, although three classifiers in E2 also assigned some non-Emotional
+observations to that class, reducing precision (Supplementary Table S4). Under No-ACC RF, Emotional recall was 16/20 in
+E1 and 18/20 in E2, with precision of 0.800 and 0.900, respectively. Each figure represents one Emotional observation per
+9/14
+participant, not repeated independent observations of an emotional response. At three minutes in E2, Full RF classified all
+20 Physical observations correctly but classified 11 Cognitive observations as Emotional and five Emotional observations as
+Cognitive (Fig. 4C). The observed change in error structure accompanies the longer window, but the fixed-order protocol does
+not identify its cause.
+Discussion
+The principal finding of this study is that accurate early classification of laboratory stress-task conditions depended substantially
+on accelerometer-derived information. At one minute, excluding acceleration reduced participant-mean Random Forest
+macro-F1 from 0.956 to 0.628 in the three-condition analysis (E2) and from 0.983 to 0.752 in the four-condition analysis
+(E1). Conversely, the Full and accelerometer-only models produced identical predictions for all 60 held-out E2 observations, a
+result also observed for the other three classifiers. These findings identify a strong source of predictive information within
+this protocol, but they do not establish acceleration as a stress-specific marker or equivalence of the sensor representations
+beyond the evaluated cohort. More fundamentally, correctly recognising a laboratory task is not the same as measuring the
+physiological stress response elicited by that task. Reviews of wearable stress modelling have identified label validity and
+between-study generalisation as persistent problems2, 33. Studies that assess physiological responses alongside independent
+psychological or biochemical measures illustrate the additional evidence needed to evaluate stress as a construct rather than a
+task label4, 5.
+Movement should not, however, be treated solely as unwanted interference. Richer and colleagues reported reductions in
+body movement during acute psychosocial stress in a randomised-order stress–control experiment, showing that movement can
+itself be a behavioural correlate of stress10. Conversely, Aydo˘gan and Villagra Povina found that an exercise challenge elicited
+frequent false-stress classifications from a model developed to discriminate rest from stress, demonstrating a specificity problem
+when physical activity produces overlapping responses11. Prior comparisons of wearable modalities likewise indicate that their
+predictive contributions are sensitive to the experimental setting19, 20. In our data, the Physical condition involved standing
+and treadmill movement, whereas the Cognitive and Emotional conditions were largely sedentary. The accelerometer could
+therefore capture posture, movement intensity, task engagement or stress-related motor behaviour, without the analysis being
+able to separate these explanations. Its usefulness for task recognition is clear; its specificity for the intended physiological
+construct is not.
+The results for the additional physiological channels reinforce the distinction between predictive performance and mea-
+surement validity. Without acceleration, the remaining channels retained discriminative information, although their combined
+one-minute performance was substantially below the Full model. In E2, adding heart rate, electrodermal activity (EDA),
+skin temperature and oxygen saturation to acceleration did not change any held-out one-minute prediction. This should not
+be interpreted as evidence that those physiological signals are unresponsive to stress. For example, Yang and colleagues
+reported improvements from combining physiological modalities in a different stress-recognition task using WESAD7, while
+Coelli and colleagues characterised cardiovascular, respiratory and electrodermal changes under a controlled acute-stress
+manipulation4. The contrast suggests that the incremental value of a sensor is conditional on the outcome, protocol and other
+information available to the model. E1 warrants additional caution because the exported features contained unusually low
+minimum temperature values in the first Relaxation stage, without an established explanation. Any improvement from adding
+non-accelerometer features in E1 cannot therefore be attributed specifically to stress physiology. Skin temperature is also
+affected by thermoregulatory and contextual factors34, 35.
+Observation duration introduces a related interpretive problem. One minute yielded the highest observed Full and
+accelerometer-only mean performance, apart from the one- and two-minute tie for logistic regression in E2, but Full performance
+at one minute was not statistically distinguished from two minutes in either experiment. The No-ACC configurations showed
+different, less consistent temporal patterns. Thus, the results do not identify one minute as a universal or uniquely optimal
+interval for measuring stress. Other wearable studies have used short windows or time–frequency representations to classify
+stress-related labels6, 8; however, the duration that performs best cannot be transferred directly across different tasks, labels and
+window definitions. With expanding onset-anchored windows, a longer interval contains not only more samples but sometimes
+a different part of the task: the Physical protocol progresses from standing to walking and faster movement; Cognitive changes
+from arithmetic to Stroop; and Emotional progresses from anticipation to film viewing. Because within-task transitions were not
+individually annotated, changing phase composition is a plausible explanation for the observed curves, not an experimentally
+demonstrated cause. The marked Cognitive–Emotional confusion at three minutes in E2 illustrates that the classification errors
+can change when a longer portion of the protocol is included.
+The early Emotional classification further shows why observation duration must be interpreted together with the label
+definition. All 20 one-minute Emotional observations were classified correctly by Full Random Forest in E1 and E2. Yet this
+interval primarily represented anticipation rather than the subsequent film stimulus. Perfect recall therefore concerns an early,
+labelled task segment; it does not demonstrate detection of the film-evoked physiological response or a general emotional-stress
+10/14
+signature. Research on wearable stress modelling has similarly emphasised specifying how input windows correspond to the
+phenomenon being labelled33. Previous work on this Non-EEG dataset has examined early temporal segments and alternative
+classification representations6, 18. Our contribution is consequently not the first demonstration of high short-window accuracy,
+but an examination of how duration, sensor inclusion and participant-level error patterns jointly constrain its interpretation.
+The feature-representation analyses support this interpretation. Restricting the candidates to mean, median, standard
+deviation and mean absolute value preserved high one-minute Full performance, and a six-feature accelerometer representation
+achieved macro-F1 =0.978 in E2. Hence, the principal accelerometer-dependent pattern did not require the complete original
+collection of entropy, nonlinear and spectral descriptors. Chouhan’s recent investigation of compact, selected physiological
+representations in WESAD provides a useful comparison, although its feature construction and sliding-window definition
+differ from ours 8. We do not infer that the original and restricted features are equivalent or that complex descriptors are
+unhelpful in other applications. Nor can the simple features identify which components of movement were responsible. Both
+candidate representations also came from existing exported feature tables: their similar performance does not verify the original,
+incompletely recovered signal-to-feature processing. Likewise, limited incremental EDA performance in this task should not
+be interpreted as evidence against its established psychophysiological value, which depends in part on signal acquisition and
+feature construction36.
+Fixed task order presents a further difficulty for physiological interpretation. All participants completed the conditions in the
+same sequence, confounding task identity with time in the session and possible anticipation, carryover, habituation or fatigue. In
+Stress Lingers, Gutiérrez Maestro and colleagues showed that stress and emotion classification errors in WESAD depended on
+the sequence of experimental conditions12. Their finding establishes a relevant possibility, but it does not demonstrate an order
+effect in our cohort, where order was not manipulated. Excluding the first Relaxation class in E2 removes a rest-versus-active
+contrast without controlling for task order or behavioural differences among active conditions. In comparison, controlled
+designs with distinct stress and control exposures and concurrent physiological and psychological measurements provide
+stronger grounds for interpreting a classifier’s target as a stress response 4, 5. Counterbalanced tasks and activity-matched
+controls would be needed to distinguish these influences in the present setting.
+Interpretation is also limited by the small cohort of 20 healthy participants, the absence of an independent time-resolved
+stress reference, and the use of a single laboratory protocol. The nested windows are not additional independent participant
+observations. Fully nested participant-grouped validation protects the held-out participant from model-development leakage,
+but does not establish generalisation to different cohorts, devices, placements or task sequences. Cross-study investigations
+have documented substantial barriers to transferring physiological stress classifiers between protocols3, and systematic and
+naturalistic-setting reviews identify similar problems in reference labels and evaluation design 2, 33. Two first-Relaxation
+annotations were shorter than the nominal five-minute window, and the two sensor records differed in total duration by 6.125 s
+without a documented location of that discrepancy. Neither establishes a known start-time shift, but both limit claims of
+exact condition purity and cross-channel correspondence. Furthermore, original feature-generation settings could not be fully
+reconstructed: the corrected modelling analysis is reproducible from retained feature tables, while exact regeneration of all
+historical features from the raw recordings remains unresolved. The statistical testing families were established during revision
+rather than prespecified independently.
+These findings have practical implications for the evaluation of wearable stress systems. A model that correctly identifies
+a task soon after its annotated onset has not yet demonstrated stress-specific physiological detection, nor does retrospective
+one-minute classification establish one-minute operating latency in continuous use. Future work should evaluate short windows
+against independently measured stress responses, activity-matched non-stress conditions and varied task order, alongside
+held-out cohorts and devices. Prospective monitoring would also need to evaluate onset uncertainty, computational delay and
+false alarms, issues that are not represented in the current retrospective design3, 33. In this dataset, early task labels were highly
+discriminable and that discrimination depended strongly on acceleration. Whether comparably short recordings can detect
+physiological stress across activities and contexts remains an open empirical question.
+Conclusion
+This study examined how observation duration, sensor composition, and feature representation influence participant-independent
+classification of protocol-defined laboratory stress-task conditions. Across six expanding observation windows, one minute
+yielded the highest or joint-highest observed performance with all recorded channels, although its advantage over nearby
+durations was not consistently established statistically. Classification depended strongly on accelerometer-derived information.
+Removing acceleration reduced one-minute Random Forest macro-F1 from 0.983 to 0.752 in the four-condition experiment
+and from 0.956 to 0.628 in the three-condition experiment. In the latter, the accelerometer-only model reproduced all 60
+held-out predictions of the full model. The principal accelerometer-dependence pattern also persisted with elementary feature
+representations, indicating that complex descriptors were not required to observe this effect.
+These findings demonstrate that the early phases of laboratory stress-task conditions can be distinguished accurately, but do
+11/14
+not establish stress-specific physiological detection or a universally sufficient one-minute observation period. In this fixed-order
+protocol, task identity was associated with movement, activity phases, and presentation order, preventing their contributions
+from being separated from physiological stress responses. Future studies should incorporate activity-matched conditions,
+counterbalanced task sequences, independent measures of stress, and external validation to determine whether early wearable
+classifications remain reliable beyond the experimental context.
+Data availability
+The original physiological recordings analysed in this study are publicly available from the PhysioNet repository as the
+Non-EEG Dataset for Assessment of Neurological Status: https://physionet.org/content/noneeg/1.0.0/.
+The processed feature datasets used for the temporal-window analyses, together with derived result files supporting the reported
+tables and figures, are available in the project repository:https://github.com/shivapratap/StressAnalysis.
+Code availability
+The Python code used for data validation, preprocessing, feature selection, leave-one-subject-out cross-validation, hy-
+perparameter optimisation, statistical analysis, and generation of the reported tables and figures is publicly available at
+https://github.com/shivapratap/StressAnalysis. The repository also includes the software requirements
+and documentation needed to reproduce the analysis.
+References
+1. Yaribeygi, H., Panahi, Y ., Sahraei, H., Johnston, T. P. & Sahebkar, A. The impact of stress on body function: A review.
+EXCLI J.16, 1057–1072 (2017).
+2. V os, G., Trinh, K., Sarnyai, Z. & Rahimi Azghadi, M. Generalizable machine learning for stress monitoring from wearable
+devices: A systematic literature review.Int. J. Med. Informatics173, 105026, DOI: 10.1016/j.ijmedinf.2023.105026
+(2023).
+3. Mishra, V .et al.Evaluating the reproducibility of physiological stress detection models.Proc. ACM on Interactive, Mobile,
+Wearable Ubiquitous Technol.4, 147, DOI: 10.1145/3432220 (2020).
+4. Coelli, S., De Tommaso, M., Reali, P., Actis-Grosso, R. & Bianchi, A. M. Modulation of autonomic responses to cognitive
+tasks under acute mental stress.Sci. Reports16, 4878, DOI: 10.1038/s41598-025-34921-4 (2026).
+5. Shiotani, T.et al.Standard deviation of pulse pressure measured using wearable devices improves the estimation of acute
+psychological stress.Sci. Reports15, 40964, DOI: 10.1038/s41598-025-24704-2 (2025).
+6. Iyer, G. G., Udhayakumar, R., Gopakumar, S. & Karmakar, C. Optimizing temporal segmentation of multi-modal non-eeg
+signals for human stress analysis. In2024 IEEE International Conference on Artificial Intelligence in Engineering and
+Technology (IICAIET), 494–499 (IEEE, 2024).
+7. Yang, S.et al.A deep learning approach to stress recognition through multimodal physiological signal image transformation.
+Sci. Reports15, 22258, DOI: 10.1038/s41598-025-01228-3 (2025).
+8. Chouhan, S. A. Supervised information gain-based feature selection for multimodal physiological signals in stress
+prediction.Sci. Reports16, 12169, DOI: 10.1038/s41598-026-41734-6 (2026).
+9. Sajid, M. Z., Aburaed, N. & Maskeli ¯unas, R. Stressnet: Neuromorphic multimodal stress recognition from wearable
+physiological signals.Sci. Reports(2026).
+10. Richer, R.et al.Machine learning-based detection of acute psychosocial stress from body posture and movements.Sci.
+Reports14, 8251, DOI: 10.1038/s41598-024-59043-1 (2024).
+11. Aydo˘gan, Y . & Villagra Povina, F. Stress or arousal? exercise confounding in wearable stress detection.Med. Eng. & Phys.
+147, DOI: 10.1088/1873-4030/aea41e (2026).
+12. Gutiérrez Maestro, E., Banaee, H. & Loutfi, A. Stress lingers: Recognizing the impact of task order on design of stress and
+emotion detection systems. In2023 IEEE EMBS Special Topic Conference on Data Science and Engineering in Healthcare,
+Medicine and Biology, DOI: 10.1109/IEEECONF58974.2023.10404878 (2023).
+13. Birjandtalab, J., Cogan, D., Pouyan, M. B. & Nourani, M. A non-eeg biosignals dataset for assessment and visualization of
+neurological status. InIEEE International Workshop on Signal Processing Systems (SiPS), 110–114 (2016).
+14. Goldberger, A. L.et al.Physiobank, physiotoolkit, and physionet: Components of a new research resource for complex
+physiologic signals.Circulation101, e215–e220 (2000).
+12/14
+15. Kaya, Y . & Ertu˘grul, Ö. F. Estimation of neurological status from non-electroencephalography bio-signals by motif patterns.
+Appl. Soft Comput.83, 105609 (2019).
+16. Udhayakumar, R., Rahman, S., Gopakumar, S. & Karmakar, C. Nonlinear features from multi-modal signals for continuous
+stress monitoring. In2023 45th Annual International Conference of the IEEE Engineering in Medicine & Biology Society
+(EMBC), 1–4 (IEEE, 2023).
+17. KV , S. P., Iyer, G. G., Udhayakumar, R., Gopakumar, S. & Karmakar, C. Multimodal stress detection: Feature selection
+and segmentation strategies for improved machine learning. In2025 International Conference on Biomedical Engineering
+and Sustainable Healthcare (ICBMESH), 1–6 (IEEE, 2025).
+18. Ladakis, I., Fotopoulos, D. & Chouvarda, I. Integrative analysis of open datasets for stress prediction.J. Med. Biol. Eng.
+45, 385–399, DOI: 10.1007/s40846-025-00958-z (2025).
+19. Holder, R., Sah, R. K., Cleveland, M. & Ghasemzadeh, H. Comparing the predictability of sensor modalities to detect
+stress from wearable sensor data. In2022 IEEE 19th Annual Consumer Communications & Networking Conference
+(CCNC), 557–562 (IEEE, 2022).
+20. Gilmore, J. & Nasseri, M. Human activity recognition algorithm with physiological and inertial signals fusion: photo-
+plethysmography, electrodermal activity, and accelerometry.Sensors24, 3005 (2024).
+21. Ali, E., Udhayakumar, R. K., Angelova, M. & Karmakar, C. Performance analysis of entropy methods in detecting
+epileptic seizure from surface electroencephalograms. In43rd Annual International Conference of the IEEE Engineering
+in Medicine & Biology Society (EMBC), 1082–1085 (IEEE, 2021).
+22. Ali, E., Angelova, M. & Karmakar, C. Epileptic seizure detection using chb-mit dataset: The overlooked perspectives.
+Royal Soc. open science11(2024).
+23. Udhayakumar, R. K., Karmakar, C. & Palaniswami, M. Understanding irregularity characteristics of short-term hrv signals
+using sample entropy profile.IEEE Transactions on Biomed. Eng.65, 2569–2579 (2018).
+24.Jr., D. W. H., Lemeshow, S. & Sturdivant, R. X.Applied Logistic Regression, vol. 398 (John Wiley & Sons, 2013).
+25.Breiman, L. Random forests.Mach. Learn.45, 5–32 (2001).
+26.Cortes, C. & Vapnik, V . Support-vector networks.Mach. learning20, 273–297 (1995).
+27. Chen, T. & Guestrin, C. XGBoost: A scalable tree boosting system. InProceedings of the 22nd ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining, KDD ’16, 785–794, DOI: 10.1145/2939672.2939785 (ACM, New
+York, NY , USA, 2016).
+28. Varma, S. & Simon, R. Bias in error estimation when using cross-validation for model selection.BMC Bioinforma.7, 91,
+DOI: 10.1186/1471-2105-7-91 (2006).
+29. Cawley, G. C. & Talbot, N. L. C. On over-fitting in model selection and subsequent selection bias in performance evaluation.
+J. Mach. Learn. Res.11, 2079–2107 (2010).
+30.Efron, B. & Tibshirani, R. J.An Introduction to the Bootstrap(Chapman and Hall, New York, 1993).
+31.Holm, S. A simple sequentially rejective multiple test procedure.Scand. J. Stat.6, 65–70 (1979).
+32. Friedman, M. The use of ranks to avoid the assumption of normality implicit in the analysis of variance.J. american
+statistical association32, 675–701 (1937).
+33. Sharma, S., Janakiraman, A. K. & Chen, L. K. Machine learning frameworks for wearable-based stress modeling in
+naturalistic settings: Scoping review.JMIR mHealth uHealth14, e76632, DOI: 10.2196/76632 (2026).
+34. Waterhouse, J.et al.Thermoregulation during mild exercise at different circadian times.Chronobiol. international21,
+253–275 (2004).
+35.Kurz, A. Physiology of thermoregulation.Best Pract. & Res. Clin. Anaesthesiol.22, 627–644 (2008).
+36. Posada-Quintero, H. F. & Chon, K. H. Innovations in electrodermal activity data collection and signal processing: A
+systematic review.Sensors20, 479 (2020).
+Author contributions
+R.U. and G.G. contributed to the conceptualisation and methodological design of the study. S.G. and G.G. developed and
+implemented the analytical and machine-learning pipelines. R.U., S.G., and C.K. contributed to the validation and interpretation
+of the results. All authors contributed to manuscript revision, reviewed the final version, and approved it for submission.
+13/14
+Additional information
+Competing interestsThe authors declare no competing interests.
+Funding
+The authors received No Funding for this work.
+14/14

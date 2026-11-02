@@ -1,0 +1,102 @@
+{
+ "inventory_328_unique": {
+  "pass_": true,
+  "detail": ""
+ },
+ "rule_generated_family_sizes_equal_frozen": {
+  "pass_": true,
+  "detail": "{'D2': 110, 'S1': 92, 'C1': 36, 'R2': 36, 'R3': 28, 'R1': 12, 'D1': 10, 'P1': 4}"
+ },
+ "rule_generated_contrasts_equal_manifest_exact_orientation": {
+  "pass_": true,
+  "detail": ""
+ },
+ "results_contrasts_equal_manifest": {
+  "pass_": true,
+  "detail": ""
+ },
+ "contrast_ids_unique_complete": {
+  "pass_": true,
+  "detail": ""
+ },
+ "pairing_all_328_identical_keys_and_true_codes_20_participants": {
+  "pass_": true,
+  "detail": "[]"
+ },
+ "counts_pos_neg_tied_match_all_328": {
+  "pass_": true,
+  "detail": ""
+ },
+ "mean_diff_from_saved_subject_scores_vs_ledger_reconstruction_max_abs<=1e-12": {
+  "pass_": true,
+  "detail": "9.71445146547012e-17"
+ },
+ "bootstrap_ci_max_abs<=1e-12": {
+  "pass_": true,
+  "detail": "9.71445146547012e-17"
+ },
+ "sign_test_p_max_abs<=1e-12": {
+  "pass_": true,
+  "detail": "7.502679033599691e-17"
+ },
+ "signflip_p_max_abs<=1e-12 (meet-in-the-middle vs enumeration)": {
+  "pass_": true,
+  "detail": "6.250425524378933e-17"
+ },
+ "family_C1_size_36_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_D1_size_10_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_D2_size_110_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_P1_size_4_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_R1_size_12_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_R2_size_36_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_R3_size_28_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "family_S1_size_92_equals_frozen": {
+  "pass_": true,
+  "detail": ""
+ },
+ "holm_adjusted_p_max_abs<=1e-12_and_flags": {
+  "pass_": true,
+  "detail": "1.5005358067199381e-15"
+ },
+ "adjusted_p_ge_raw_and_le_1": {
+  "pass_": true,
+  "detail": ""
+ },
+ "omnibus_24_cells": {
+  "pass_": true,
+  "detail": ""
+ },
+ "omnibus_statistic_independent_formula_max_abs<=1e-9": {
+  "pass_": true,
+  "detail": "6.039613253960852e-14"
+ },
+ "omnibus_permutation_p_identical_with_different_chunking": {
+  "pass_": true,
+  "detail": "0"
+ },
+ "omnibus_holm_O1": {
+  "pass_": true,
+  "detail": ""
+ }
+}

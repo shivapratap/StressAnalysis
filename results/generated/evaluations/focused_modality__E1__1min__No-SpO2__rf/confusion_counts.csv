@@ -1,0 +1,17 @@
+true_code,predicted_code,count,contract_id,run_id,configuration_id,experiment,window,duration_seconds,arm,feature_group,model
+1,1,20,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+1,2,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+1,4,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+1,6,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+2,1,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+2,2,19,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+2,4,1,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+2,6,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+4,1,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+4,2,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+4,4,20,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+4,6,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+6,1,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+6,2,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+6,4,0,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
+6,6,20,standalone_revised_v1,fresh,focused_modality__E1__1min__No-SpO2__rf,E1,1min,60,focused_modality,No-SpO2,rf
